@@ -1,0 +1,25 @@
+# Local development profile for testing QFC CSS and JavaScript
+# before pushing changes to GitHub.
+#
+# Both source files are located in ../assets/quarto/,
+# outside the Quarto project directory.
+
+project:
+  # Quarto does not automatically copy the external CSS file.
+  # Copy it into the project before rendering so Quarto can find it.
+  pre-render:
+    - powershell -NoProfile -ExecutionPolicy Bypass -Command "New-Item -ItemType Directory -Force assets/quarto | Out-Null; Copy-Item ../assets/quarto/qfc_styles.css assets/quarto/qfc_styles.css -Force"
+
+format:
+  html:
+    # Use the local copy of the CSS file.
+    # Quarto handles the path when generating pages in subdirectories.
+    css: "assets/quarto/qfc_styles.css"
+    include-in-header:
+      - text: |
+          <link rel="shortcut icon" href="https://qfcatmsu.github.io/images/quarto/qfc_icon.png" />
+          <script>mod=true;</script>        
+          <!-- Reference the original local JS file.
+               Quarto automatically copies this file into the output.
+               Unlike the CSS, no pre-render copy is needed. -->
+          <script src="../assets/quarto/qfc_styles.js"></script>
