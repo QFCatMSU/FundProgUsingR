@@ -6,7 +6,8 @@ short: "2-14"
 
 ### To-do
 
-- Put function in same script for this lesson?
+- App: Use Console to investigate a problem after stopping at bp
+- 
 
 ## Purpose
 
@@ -28,7 +29,11 @@ The [data used for the lesson](../data/Lansing2016Noaa-3.csv) is here
 
 ## Debugging your code
 
-One of the most powerful debugging tools in any programming language, and a staple of most professional programmers, is the breakpoint.  Breakpoints allows you to pause the execution of your script at a specific line or command.  While paused, you can look at ***Variables*** as they are at that moment in the script's execution, enter commands in the ***Console***, and step through your script's execution. This is a very useful tool for tracking down hard-to-find problems in your script.
+One of the most powerful debugging tools in any programming language, and a staple of most professional programmers, is the breakpoint.  Breakpoints allow you to pause the execution of your script at a specific line or command.  While paused, you can look at ***Variables*** as they are at that moment in the script's execution, enter commands in the ***Console***, and step through your script's execution.
+
+ 
+
+Breakpoints and stepping are complementary debugging tools. Breakpoints determine where your script pauses, while stepping allows you to execute commands one at a time after the script has paused. Together, they allow you to examine how your script executes and how variables change as commands are executed.
 
  
 
@@ -36,7 +41,7 @@ The implementation of breakpoints in R was historically far less robust than mos
 
 ### Issues with breakpoints in Positron
 
-Breakpoints were first introduced to Positron in February 2026 and, while they work, there are still some obvious bugs and quirks. Positron knows about the issues and I would expect them to be fixed by mid-2027. Until then, I will mention the bugs, how things should work, and they currently work.
+Breakpoints were first introduced to Positron in February 2026 and, while they work, there are still some obvious bugs and quirks. Positron knows about the issues but has not given a timeline for when they will be fixed. Until then, I will mention the bugs, how things should work, and how they currently work.
 
  
 
@@ -113,7 +118,7 @@ Browse[1]>
 ```
 
 ``` {.r tab="Variables"}
-highTemp_C     -1.667 1.667 0.556 -2.778...  int [366]
+highTemp_C     -1.667 1.667 0.556 -2.778...  dbl [366]
 ```
 
 Or you can modify an existing variable (this is used a lot to test different coding scenarios):
@@ -154,7 +159,9 @@ In order, the control buttons are:
 
 - [BUG]{.hl}: broken – use Restart in ***Console*** (@fig-five_bp_controls), which performs the same function
 
-6\) ***Disconnect***: Ends debug mode but does not restart R (***Variables*** will be untouched)
+6\) ***Disconnect***: Ends debug mode but does not restart R
+
+- ***Variables*** will be untouched – including variables you added or modified using the ***Console***
 
 ![The six breakpoint controls in debug mode](images/R-2-13-BPControls.png){#fig-five_bp_controls .fs}
 
@@ -210,23 +217,23 @@ After line 17 there are no more breakpoints, so if you click ***Continue*** agai
 24 sunsetTimes_12Hour[i] = convertTime(sunsetTimes[i]);
 ```
 
-If you put a breakpoint inside a ***for*** loop then ***Continue*** will stop at the breakpoint [every cycle of the **for** loop]{.hl}*.* In @fig-continue_for_loop, I clicked ***Continue*** 20 time and the ***for*** loop has cycled 20 times (and ***i = 21***)
+If you put a breakpoint inside a ***for*** loop then ***Continue*** will stop at the breakpoint [every cycle of the **for** loop]{.hl}*.* In @fig-continue_for_loop, I clicked ***Continue*** 20 times and the ***for*** loop has cycled 20 times (and ***i = 21***)
 
 ![Continue clicked 20 times (note: i=21) with a breakpoint inside the for loop](images/R-2-13-ContinueInFor.jpg){#fig-continue_for_loop .fs}
 
 ### Moving out of a for loop
 
-If you are in a ***for*** loop with thousands of cycle then you do not want to keep clicking ***Continue*** until you are out of the ***for*** loop.
+If you are in a ***for*** loop with thousands of cycles then you do not want to keep clicking ***Continue*** until you are out of the ***for*** loop.
 
  
 
-There are three ways to quickly get out of the ***for*** loop:
+There are three options depending on whether you want to finish executing the ***for*** loop or stop debugging altogether:
 
 1.  Click ***Step Out*** – this [should]{.hl} complete the ***for*** loop and pause execution at the next command after the ***for*** loop (line 29)
 
-    - [BUG]{.hl}: [***Step Out*** will not pause execution at the next command](https://github.com/posit-dev/positron/issues/15532)
+    - [BUG]{.hl}: When execution pauses at a breakpoint inside a ***for*** loop, ***Step Out*** behaves like ***Continue***. Instead of pausing at the first command after the ***for*** loop, execution continues until the next breakpoint or the end of the script.
 
-    - [Bug fix: add breakpoint right after the ***for*** loop on line 29]{.note}
+    - [Workaround:]{.hl} Add a breakpoint immediately after the ***for*** loop to ensure that execution pauses after the ***for*** loop finishes.
 
 2.  Click ***Disconnect*** – this will end debug mode and stop the script but leave everything in ***Variables***
 
@@ -272,7 +279,7 @@ Many debuggers choose to call the ***Step Over*** control ***Next***. ***Step Ov
 
  
 
-Both tell the debugger to run the next command fully. But ***Step Over*** is explicitly saying to run all functions within the command (i.e., ***Step Over*** the functions), which could be thought of as subcommands. This is to contrast with ***Step In***, which explicitly tells the debugger to go inside the functions (i.e., ***Step In*** the function). I personally feel like the term ***Next*** is more intuitive.
+Both tell the debugger to run the next command fully. But ***Step Over*** is explicitly saying to run all functions within the command (i.e., ***Step Over*** the functions), which could be thought of as subcommands. This is to contrast with ***Step Into***, which explicitly tells the debugger to go inside the functions (i.e., ***Step Into*** the function). I personally feel like the term ***Next*** is more intuitive.
 
 ### Multiple Commands on one line
 
@@ -316,11 +323,11 @@ for(i in 1:length(sunsetTimes))
 
 In this initialization command:
 
-- the variable ***i*** is set to **1** (***i*** will be put in ***Variables***)
+- a sequence is created from 1 to the length of ***sunsetTimes***
 
-- a rule is given for how ***i*** changes each time the ***for*** loop cycles (i.e., ***i*** increases by **1**)
+- the ***for*** loop will execute the same number of cycle as values in the sequence setting ***i*** to the values in the sequence
 
-- the cycles end when ***i*** is equal to the length of ***sunsetTime***
+- the cycles end when ***i*** reaches the last value, which is the length of ***sunsetTime***
 
  
 
@@ -334,19 +341,19 @@ After the initialization command is executed, ***Step Over*** will move to the c
 
 If you keep clicking ***Step Over*** then debug mode will go through each command in the ***for*** loop for each cycle of the ***for*** loop (that could take a lot of time!). If you click ***Continue***, debug mode will go to the next breakpoint or the end of script if there are no more breakpoints.
 
-### Step Out of the for loop
+### Step Out of the for loop 
 
-[Note: The ***for*** loop and ***Step Out*** bug only occurs when you stop at a breakpoint in the ***for*** loop, which is not true in this case.]{.note}
+If you are inside a ***for*** loop and want to finish executing the remaining cycles, click ***Step Out***. This executes the rest of the loop and pauses at the next command (in this case, the ***if-else*** structure).
 
  
 
-If you are inside a ***for*** loop and want to finish executing the whole ***for*** loop (i.e., complete every cycle of the loop), you can click ***Step Out***.  This will execute the rest of the ***for*** loop and put the control at the next command (in this case, the ***if-else*** structure).
+Unlike our earlier example, ***Step Out*** works correctly here because we entered the loop using ***Step Over*** rather than stopping at a breakpoint inside the loop.
 
 ![Clicking Step Out will execute the rest of the for loop and move control to the next command](images/R-2-13-StepOut.jpg){#fig-step_out .fs}
 
 ### Conditional breakpoints
 
-Debugging a ***for*** loop can be quite tricky if it is cycling thousands (or millions) of times. You likely do not want to pause the execution of your code every time the ***for*** loop cycle. Instead, you want to pause execution when an event occurs. To do this, we add a condition to the breakpoint. Conditional breakpoint only activate in debug mode when the condition is met – this is one of the most powerful debugging tools in programming.
+Debugging a ***for*** loop can be quite tricky if it is cycling thousands (or millions) of times. You likely do not want to pause the execution of your code every time the ***for*** loop cycle. Instead, you want to pause execution when an event occurs. To do this, we add a condition to the breakpoint. Conditional breakpoints only activate in debug mode when the condition is met – this is one of the most powerful debugging tools in programming.
 
 #### Pause for loop at a specific cycle
 
@@ -368,7 +375,7 @@ Debugging a ***for*** loop can be quite tricky if it is cycling thousands (or mi
 
 ![Adding a conditinal breakpoint inside a for loop](images/R_2-13_AddConditionalBP.png){#fig-cond-bp .fs}
 
-With the conditional breakpoint on line 25, the script will pause on the **200^th^** cycle of the ***for*** loop:
+With the conditional breakpoint on line 25, the script will evaluate the condition every cycle of the ***for*** loop and pause on the **200^th^** cycle of the ***for*** loop, which is the first time the condition is TRUE:
 
 ![Using a conditional breakpoint inside a for loop](images/R-2-13-ConditionalBP.jpg){#fig-if_null_bp .fs}
 
@@ -452,7 +459,7 @@ If you put a breakpoint on an ***else if*** or ***else*** statement (lines 33, 3
 
 If you put a breakpoint on line 29 in @fig-if_else_debug and click ***Source***, ***Step Over*** will go from line 29 to 33 to 37 to 39. But only line 39 will get highlighted making it hard to see the interim steps. This seems like a bug.
 
-## Debugging within functions (Step In)
+## Debugging within functions (Step Into)
 
 [In lesson script:]{.note}
 
@@ -466,11 +473,11 @@ Inside the ***for*** loop on lines 24 and 25, we call ***convertTime()*** twice.
 
  
 
-You can also debug inside the ***convertTime()*** function by clicking ***Step In*** while on the lines 24 or 25 (the lines with the function) -- this will move control to the function and the whole function will be highlighted:
+You can also debug inside the ***convertTime()*** function by clicking ***Step Into*** while on the lines 24 or 25 (the lines with the function) -- this will move control to the function and the whole function will be highlighted:
 
-![After clicking Step In on line 24, control is moved to the function](images/R-2-13_StepIn.png){#fig-step_in .fs}
+![After clicking Step Into on line 24, control is moved to the function](images/R-2-13_StepIn.png){#fig-step_in .fs}
 
-***Step In*** works whether the function is inside the same script or in another script.  However, ***Step In*** will not work if the function is loaded from a package – we will deal with this next lesson.
+***Step Into*** works whether the function is inside the same script or in another script.  It is a little more challenging if the function is loaded from a package – we will deal with this next lesson.
 
 ### Executing command within the function
 
@@ -502,7 +509,19 @@ B\) Set up a conditional breakpoint within the ***for*** loop that pauses the sc
 
  
 
-C\) Set up a conditional breakpoint within a ***for*** loop to pause the code when ***windSpeed*** is between 35 and 40mph.
+C\) Set up a conditional breakpoint within a ***for*** loop to pause the code when ***windSpeed*** is between 35 and 40mph. Once execution pauses, use the ***Console*** to find:
+
+1.  The current value of the loop counter.
+
+2.  The current value of ***windSpeed***.
+
+3.  The maximum value of ***windSpeed*** in the entire dataset.
+
+4.  How many values of ***windSpeed*** are between 35 and 40 mph?
+
+Copy and paste the four Console commands and their results into a comment section in your script for the lesson.
+
+ 
 
 D\) Where might you want to put a breakpoint if, when executing the lesson script, the time values are coming out like this: `12:8am`, `12:9am`, `12:10am`?
 
@@ -526,7 +545,7 @@ Had to Disconnect (Q) because Source added multiple debug mode
 
 ## Extension: Modifying breakpoints in debug mode
 
-Breakpoints can be added and removed at any time, even when you are already in debug mode. However, [breakpoints modified in debug mode will not work until the next time the script is Sourced]{.hl}*.* You will see an the outlined gray dot indicating the breakpoint is not active.
+Breakpoints can be added and removed at any time, even when you are already in debug mode. However, [breakpoints modified in debug mode will not work until the next time the script is Sourced]{.hl}*.* You will see an outlined gray dot indicating the breakpoint is not active.
 
  
 

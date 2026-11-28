@@ -43,3 +43,13 @@ high_and_low = function(highs, lows, dates)
 
   return(extreme_temp)
 }
+
+test_function = function(stuff)
+{
+  return(stuff);
+}
+
+test_function2 = function(thing)
+{
+  return(thing);
+}
