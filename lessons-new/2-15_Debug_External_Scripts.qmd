@@ -12,7 +12,7 @@ short: "2-15"
 
 - Use breakpoints in external scripts
 
-- Access scripts from packages and debug
+- Access script files and functions from packages and debug
 
 ## Material
 
@@ -26,17 +26,17 @@ The [data used for the lesson](../data/Lansing2016Noaa-3.csv) is here
 
 Starting with the 2026.08 version, Positron will detect package references in your script and then inform you if the package needs to be installed. In the case of the lesson script, there is a package used, ***pracma***, that you likely do not have. However, you do not need to install ***pracma*** because we will be creating a local copy later in the lesson. It does not hurt if you install it, though.
 
-![Positon informing you that a package is referenced in the script but not installed](images/R_2-15_PackageInstall.png){#fig-packageInstall .fs}
+![Positron informing you that a package is referenced in the script but not installed](images/R_2-15_PackageInstall.png){#fig-packageInstall .fs}
 
 ## External scripts and functions
 
-In programming, it is generally best to put functions, which are reusable code, into separate script files. This both allows you to clean up the main script and use the functions in multiple scripts.
+In programming, it is generally best to put functions, which are reusable code, into separate script files. This both makes the main script cleaner and allows the functions to be used by other scripts.
 
  
 
 However, functions from another script cannot be used until the script has been sourced (i.e., the function is put into ***Variables***).
 
-### sourcing a script
+### Sourcing a script
 
 In order to show what happens before and after you Source a script file, put a breakpoint on line 2 of ***2-15_DebugExternalScripts.R*** and click the ***Source*** button.
 
@@ -52,25 +52,22 @@ In order to show what happens before and after you Source a script file, put a b
 9                      weatherData$dateYear);
 ```
 
-As in the previous lesson, Positron displays the debugging controls, highlights the next command to execute.
+As in the previous lesson, Positron displays the debugging controls and highlights the next command to execute. The code is paused at line 2, meaning that line 2 has not been executed yet. The only line that has been executed is line 1 which removes everything from ***Variables***.
 
- 
+![Positron in debug mode](images/R_2-15_DebugMode.png){#fig-debugMode .fs}
 
-The code is paused at line 2, meaning that line 2 has not been executed yet. The only line that has been executed is line 1 which removes everything from ***Variables***.
-
- 
-
-Click ***Step Over*** to execute line 2, and you will see that the functions from the external script file get put into ***Variables***.
+Click ***Step Over*** to execute line 2, and you will see that the functions from the external script file get put into the FUNCTION section of ***Variables***.
 
 ``` {.R tab="Variables"}
-high_and_low:    function (high, low, dates) 
+FUNCTIONS
+high_and_low:    function (highs, lows, dates) 
 test_function:   function (stuff)
 test_function2:  function (thing)
 ```
 
 ### Calling a function in the sourced script
 
-You can now call the function ***high_and_low***. Let's ***Step Over*** line 5 and at line 7 click ***Step Into***. This will open up the ***2-15_myFunctions.R*** script in a Viewer tab with debugging controls on the header line of the function. The only difference now is that the execution is paused inside a function. You can use ***Step Over*** to execute code one line at a time inside the function.
+You can now call the function ***high_and_low***. Click ***Step Over*** on line 5 and at line 7 click ***Step Into***. Code execution moves to ***high_and_low()***. Positron opens up ***2-15_myFunctions.R*** script in a Viewer tab with the header line of the function highlighted and debugging controls. You can use ***Step Over*** to execute code inside the function one line at a time.
 
  
 
@@ -82,7 +79,7 @@ highs:  weatherData$maxTemp    promise
 lows:   weatherData$minTemp    promise
 ```
 
-When you are inside a function, ***Variables*** reflects what can be viewed from the function, or the [scope]{.hl} of the function. Later in the lesson, we will use the Call Stack to view variables beyond the scope of the function. [Note: this is also true when a function is in the same script as the caller]{.note}.
+When you are inside a function, ***Variables*** reflects what can be viewed from the function, or the [scope]{.hl} of the function. Later in the lesson, we will use the Call Stack to view variables beyond the scope of the function.
 
 ### Stepping out of the function 
 
@@ -92,7 +89,7 @@ Now that you are in debug mode inside the function, you can use the debug contro
 
 ## Adding breakpoints to external scripts  
 
-We have shown that we can debug within a function by Stepping into the function. However, if we want to pause the script at a specific point inside the function, then we have to set a breakpoint inside the function. [Breakpoints must be set before the function script is Sourced]{.hl}. Sourcing pulls all the functions from the external script [along with their breakpoints]{.hl} into Variables.
+We have shown that we can debug within a function by Stepping into the function. However, if we want to pause the script at a specific point inside the function, then we have to set a breakpoint inside the function. [Breakpoints must be set before the function script is Sourced]{.hl}. Sourcing pulls all the functions from the external script [along with their breakpoints]{.hl} into ***Variables***.
 
  
 
@@ -100,7 +97,7 @@ If you make any changes to a function, whether it is code or breakpoints, then y
 
 ### Add a breakpoint to a function
 
-First, remove the breakpoint from line 2 of the main script.
+We can remove all other breakpoints in all scripts by clicking ***Run -\> Remove All Breakpoints***.
 
  
 
@@ -111,6 +108,8 @@ Then we can directly pause inside the function ***high_and_low()*** by adding a 
 ```
 
 Initially, this will put a gray circle in the gutter area next to line 13. The gray circle indicates that the breakpoint is not yet active – when you mouseover the circle, Positron will indicate the breakpoint is ***unverified***.
+
+![Adding a breakpoint to a function](images/R_2-15_UnverifiedBP.png){#fig-unverifiedBP .fs}
 
  
 
@@ -130,13 +129,13 @@ When ***high_and_low()*** is called and the breakpoint is reached, R will pause 
 
 Since the breakpoint occurs within ***high_and_low()***, Positron enters debug mode and switches the file viewer to ***2-15_myFunctions.R***:
 
-![Debug mode inside a function](images/R-2-14_DebugMode.png){#fig-debugMode .fs}
+![Debug mode inside a function](images/R-2-14_DebugMode.png){.fs}
 
-[Note: at this point in the function, only one of the three ***promise*** Variables remain, ***lows***. This is because the other two, ***dates*** and ***highs*** have been called earlier in the script.]{.note}
+[Note: at this point in the function, only ***lows*** remains a ***promise*** Variables. This is because ***dates*** and ***highs*** have been called earlier in the function.]{.note}
 
 ### The function scope
 
-Arguments in a function are variables in the function's scope that are set by the caller. In this case: ***highs***, ***lows***, and ***dates***, are variables set by the caller in line 7 of the main script:
+The Variables within the scope of the are either variables declared within the function (e.g., ***lowest_low***, ***highest_high***) or argument that are set by the caller. In this case: ***highs***, ***lows***, and ***dates***, are variables set by the caller in line 7 of the main script:
 
 ``` r
 7 temps = high_and_low(weatherData$maxTemp,     # highs
@@ -144,21 +143,25 @@ Arguments in a function are variables in the function's scope that are set by th
                        weatherData$dateYear);   # dates
 ```
 
-![Run and Debug frame also shows the Variables within the fuction's scope](images/R_2-15_CallStack1.png){#fig-callstack1 .fs}
+![Run and Debug frame also shows the Variables within the function's scope](images/R_2-15_CallStack1.png){#fig-callstack1 .fs}
+
+### Run and Debug tab
 
 The ***Run and Debug*** button on the left side contains 3 sections that are largely outside the scope of this lesson:
 
 1.  **DEBUG VARIABLES**: this is essentially the same information as the Variables tab but in a different format
 
-2.  **WATCH**: you can put a variables and expressions in here that get evaluated with every debugging step
+2.  **WATCH**: you can put variables and expressions in here that get evaluated with every debugging step
 
 3.  **CALL STACK**: Shows the hierarchy of function calls
+
+ 
 
 Clicking in the Call Stack changes the variables that are displayed (based on scope). For instance, clicking on the second item in the Call Stack will show Variables from the scope of the calling script (***2-15_DebugExternalScripts.R***).
 
 ![The Call Stack can be used to change the scope -- in this case to the calling script](images/R_2-15_CallStack2.png){#fig-callstack2 .fs}
 
-### conditional breakpoints
+### Conditional breakpoints
 
 It is often useful to put a conditional breakpoint within a ***for*** loop, especially if the ***for*** loop is cycling many times. The ***for*** loop already has four conditional statements, each checking the extreme value against the current value. You could put a breakpoint on line **23** to see each time the ***lowest_high*** value was changed.
 
@@ -198,9 +201,9 @@ Or pause based on the value of a variable, in this case, when ***highs\[i\]*** i
     ...   
 ```
 
-### Modified code needs to be resourced
+### Modified code needs to be re-sourced
 
-After changing a function's code or breakpoints, you need to source the external script again before calling the function, otherwise R will retain the old, previously sourced version
+After changing a function's code or breakpoints, you need to source the external script again before calling the function, otherwise R will retain the old, previously sourced version.
 
  
 
@@ -210,13 +213,13 @@ For example, if you want to execute line 7 in the main script after modifying a 
 
 - Re-Source the function script by either:
 
-  - Clicking the Source button with the function script file open
+  - Clicking the ***Source*** button with the function script file open
 
   - Executing just line 2 of the main script
 
 - Execute line 7 in the main script and the new ***high_and_low()*** breakpoint will take effect
 
-## Ignoring files in Git \<make into Extension\>
+## Ignoring files in Git
 
 In the next section you will be downloading a package named ***pracma*** and saving it to your project folder. This means that, without intervention, the ***pracma*** package will be added to your Git repository. This is not something you want to do because it is not really part of your project and it takes up a lot of space.
 
@@ -236,11 +239,11 @@ To avoid adding ***pracma*** to your Git repository:
 
  
 
-Now Git will ignore (i.e., never allow you to Stage) the ***pracma*** folder and everything in it.
+In the main (root) folder of your project, you should now have a text file named ***.gitignore*** with the line `pracma/`. This tells Git to ignore the ***pracma*** folder and everything in it helping to prevent the files from being added to your repository.
 
 ## Functions from packages
 
-R Packages have collections of script files with functions. However, it is difficult to debug a function inside a package because you do not have access to the script files – making it impossible to add breakpoints. To work around this, we are going to download the package to your computer and set up the package locally. Once installed locally, you can view, use, and modify the package’s script files just like any other external scripts.
+R Packages have collections of script files with functions. However, it is difficult to debug a function inside a package because you do not have access to the script files – making it impossible to add breakpoints. To work around this, we are going to download the package to your computer and set up the package locally. Once downloaded and loaded locally, you can view, use, and modify the package’s script files almost like any other external scripts.
 
  
 
@@ -250,39 +253,43 @@ The steps are:
 
 - unzip the package
 
-- install ***pkgload*** library
+- install the ***pkgload*** package
 
 - using ***pkgload***, load the local version of the package in your script
 
-### Downloading package script
+ 
+
+We will be doing all of these steps in the ***Console*** where the default folder is your Project Folder (assuming your Project is opened in Positron)
+
+### Downloading package source
 
 The ***utils*** package in R (installed with R) includes the function ***download.packages*** that lets you save a package to your computer. The command to download the ***pracma*** package is:
 
-``` r
+``` {.r tab="Console"}
 download.packages(pkgs="pracma", destdir = ".", type = "source")
 ```
 
-This will save the ***pracma*** package, which has the name ***pracma\_#.#.#.tar.gz***, to the root folder of your project. You can change ***destdir*** to a different folder on your computer. [Note: #.#.# is the version number of pracma]{.note}.
+This will save the ***pracma*** package, which has the name ***pracma\_#.#.#.tar.gz***, to the root folder of your project. You can change ***destdir*** to a different folder on your computer.
 
 ### Unzipping package
 
-The package is downloaded as a ***\*.tar.gz*** file, which is similar to a \*.zip file. We now need to unzip the package to extract all of the files within:
+The package is downloaded as a ***\*.tar.gz*** file, which is similar to a \*.zip file. We now need to unzip the package to extract all of the files within ([note: #.#.# is the version number of pracma]{.note}):
 
-``` r
+``` {.r tab="Console"}
 untar("pracma_#.#.#.tar.gz") # make sure you replace # with version number
 ```
 
-You can now delete the ***pracma\_#.#.#.tar.gz*** file from the project folder.
+The folder ***pracma*** inside your project folder now contains a local version of the package ***pracma***. You can now delete the ***pracma\_#.#.#.tar.gz*** file from the project folder.
 
 ### Install pkgload
 
-Now that we can install the local version of ***pkgload*** directly from the local folder:
+To use the local version of ***pracma***, we need to install the ***pkgload*** package, which allows us to load an R package directly from its source files.
 
-``` r
+``` {.r tab="Console"}
 install.packages("pkgload")  
 ```
 
-### load the local library
+### Load the local library
 
 To use the functions from the ***pracma*** package, you would normally call:
 
@@ -290,7 +297,7 @@ To use the functions from the ***pracma*** package, you would normally call:
 library(pracma) 
 ```
 
-However, we want to use the local version of ***pracma*** so we can debug. To load the local version of ***pracma***:
+However, we want to use the local version of ***pracma*** so we can debug it. To load the local version of ***pracma***:
 
 ``` r
 pkgload::load_all("pracma")   
@@ -300,17 +307,39 @@ This command will make all the functions in the local ***pracma*** folder availa
 
 ## Debugging package script
 
-All the script files are inside the ***R*** folder in the local ***pracma*** folder.
+All the package's script files are inside the ***R*** folder in the local ***pracma*** folder.
 
  
 
-You can open the local ***pracma*** script files in Positron. Here I have opened ***isPrime.R***, which contains the function ***isprime()***. This script can be loaded, modified, and breakpoints added:
+You can open the local ***pracma*** script files in Positron and treat it just like any other external script file (i.e., load, modify, and add breakpoints). Here I have opened ***isprime.R***, which contains the function ***isprime()***.
 
 ![Opening the scripts from the local version of the pracma package](images/R_2-15_OpenLocalPackage.png){#fig-local-package .fs}
 
+In an earlier lesson, you wrote your own function to determine whether a number is prime. The ***pracma*** package contains a function called ***isprime()*** that accomplishes the same task using different programming techniques.
+
+ 
+
+In the application, you will use breakpoints to investigate how ***isprime()*** works.
+
+### Reloading a package
+
+Changes to an external script file (whether code or breakpoints) will not automatically be available for your calling script. To load the changes, you need to re-source the external script file using ***source()***.
+
+ 
+
+The same is true of script files inside a package. If you modify the code or breakpoints in a script file within a package then you need to reload the package using ***pkgload::load_all()***. In the case of your local version of ***pracma***:
+
+``` r
+pkgload::load_all("pracma")
+```
+
 ### Debugging
 
-Let's add a breakpoint to line 12 on ***isPrime.R***:
+Before we add a breakpoint to ***isPrime.R***, we can remove all other breakpoints in all scripts by clicking ***Run -\> Remove All Breakpoints***.
+
+ 
+
+Now, add a breakpoint to line 12 on ***isPrime.R*** and then reload the ***pracma*** package:
 
 ``` r
 12   n <- length(x)
@@ -326,25 +355,74 @@ Debug mode will work exactly as it did before for your own external scripts.
 
 ![Debug mode on a local package function](images/2-14_Debug_Pkg.png){#fig-local_package .fs}
 
-- for loop going through all the \#'s
-
-- check to see what \# is divisible by
-
-- don't forgot that modifying breakpoints means resourcing the code
-
 ## Application
 
- 
+``` r
+isprime <- function(x) {
+    if (is.null(x) || length(x) == 0)
+        stop("Argument 'x' must be a nonempty vector or matrix.")
+    if (!is.numeric(x) || any(x < 0) || any(x != round(x)))
+        stop("All entries of 'x' must be nonnegative integers.")
+
+    n <- length(x)
+    X <- x[1:n]
+    L <- logical(n)
+    p <- primes(ceiling(sqrt(max(x))))
+    for (i in 1:n) {
+        L[i] <- all(X[i] %% p[p < X[i]] != 0)  # all(rem(X[k], p[p < X[k]]))
+    }
+    L[X == 1 | X == 0] <- FALSE
+    N <- as.numeric(L)
+    dim(N) <- dim(x)
+    return(N)
+}
+```
+
+You are going to use the debugger to better understand how ***isprime()*** works. You are not expected to understand every command. Instead, concentrate on recognizing familiar programming concepts and using the debugger to investigate unfamiliar code. Don't forget to reload the ***pracma*** package after you make any change to ***isprime()***.
 
  
 
- 
+A\) Execute the following command:
+
+``` r
+isprime(c(1, 2, 4, 71, 88, 2131, 3287, 7819))
+```
+
+Use the debugger to investigate how ***isprime()*** processes this vector. What does the function return, and how does the result correspond to the original vector?
 
  
 
+B\) Find the ***for*** loop in ***isprime()*** that processes the numbers in the vector. Set a breakpoint inside the loop and investigate how the variables change as the function processes each number. Which variable identifies the current position in the vector? What is the ***for*** loop cycling through?
+
  
 
-###  End-of-class survey
+C\) The command below is used to determine whether a number is prime:
+
+``` r
+L[i] <- all(X[i] %% p[p < X[i]] != 0)
+```
+
+Set a breakpoint at this command and use the ***Console*** to investigate what it does. Try evaluating different parts of the expression separately. What does `%%` do, and what is the purpose of `all()`?
+
+ 
+
+Remember: when execution is paused at a breakpoint, you can use the ***Console*** to evaluate individual variables or parts of an expression without executing the entire command.
+
+ 
+
+D\) Execute `isprime(71)` and `isprime(88)` separately. Use the debugger to investigate the values of `p`, `X`, and `L` for each number. What differences do you observe?
+
+ 
+
+E\) What is the role of this line of code? Why is it necessary?
+
+``` r
+L[X == 1 | X == 0] <- FALSE
+```
+
+{{< include ../assets/_AppInstructions.qmd >}}
+
+## End-of-class survey
 
 [Please take this short (less than 5 minutes) survey regarding this class.](https://msu.co1.qualtrics.com/jfe/form/SV_b9I3VPJ2We28Qzs?online=true&sync=false&class=ggplot)
 
