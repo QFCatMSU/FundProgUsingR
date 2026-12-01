@@ -7,21 +7,21 @@ first_lesson: "&nbsp;&nbsp;&nbsp;&#8226; [This will only work after the instruct
 
 ## Purpose
 
-- Install, setup, and test the software you will need for this class
+- Install, configure, and test the software needed for this class: R, Positron, and Git.
 
-- Provide a basic overview of the Positron environment
+- Become familiar with the Positron programming environment.
 
-- Execute an R script in Positron
+- Understand the purpose of project folders and how they help organize your project.
 
-- Use Git and GitHub to save class work
+- Learn how to open and execute R scripts in Positron.
 
-  - This is far from a Git/GitHub tutorial – it is just enough to share your class project folder on GitHub
+- Use Git and GitHub to save and share your class projects.
 
-## Questions about the material...
+  - This is not a Git/GitHub tutorial. You will learn only what is needed to upload your projects to GitHub.
 
-If you have any questions about the material in this lesson, feel free to email them to the instructor, {{< var instructor.name >}}, at {{< var instructor.email >}}.
+{{< include ../assets/_ContactInstructor.qmd >}}
 
-### Positron – the successor to RStudio
+## Positron – the successor to RStudio
 
 This course uses Positron, a new R development environment from the same company that develops RStudio (Posit). Positron is designed to feel familiar to RStudio users while providing improved integration with modern development tools such as Git and GitHub, making it easier to manage projects, track changes, and collaborate effectively. It also includes improved visualization tools, more powerful debugging features, and better support for modern data science workflows.
 
@@ -49,7 +49,7 @@ The [R for Mac download is here](https://cran.r-project.org/bin/macosx/).  
 
   - ***R-4.#.#-x86_64.pkg***: for older Macs with Intel-based processors
 
-- The installer will tell you If you pick the wrong ***pkg*** file -- there is no harm except a bit of wasted time.
+- The installer will tell you if you pick the wrong ***pkg*** file -- there is no harm except a bit of wasted time.
 
  
 
@@ -98,7 +98,7 @@ brew install git
 - And then install the credential manager by typing in the ***Terminal***:
 
 ``` bash
-brew install --cask git_crendential_manager
+brew install --cask git-crendential-manager
 ```
 
 ## Console and Terminal tabs
@@ -153,7 +153,7 @@ Testing the git configuration using the Positron Terminal tab
 
 ## Installing a package (Console tab)
 
-***GGPlot2***, is a widely used package that does not come with R -- so we are going to install the ***GGPlot2*** package using the ***Console*** tab.
+***ggplot2***, is a widely used package that does not come with R -- so we are going to install the ***ggplot2*** package using the ***Console*** tab.
 
  
 
@@ -167,7 +167,7 @@ install.packages("ggplot2")
 
  
 
-***GGPlot2*** requires many other packages (its dependencies) -- and Positron will install those packages along with GGPlot2.  Be patient, as this could take a little time.
+***ggplot2*** requires many other packages (its dependencies) -- and Positron will install those packages along with ggplot2.  Be patient, as this could take a little time.
 
  
 
@@ -175,7 +175,15 @@ install.packages("ggplot2")
 
 ## Positron and Project Folders
 
-Most of the work you will do in R involves multiple scripts, data files, and probably other file types.  All these files together make up your project and they should exist within a self-contained [Project Folder]{.hl}, which is a folder that contains all the files and subfolders for your project. It is the Project Folder that gets uploaded to GitHub.
+Most of the work you will do in R involves multiple scripts, data files, and other types of files. These files often need to communicate with each other. For example, an R script might read data from one file, perform calculations, and save the results to another file.
+
+ 
+
+To keep everything organized, we will use a [Project Folder]{.hl}—a single folder containing all the files and subfolders associated with a project. Keeping everything together makes it easier for scripts to find other files, move your project between computers, and share your work with others.
+
+ 
+
+In this class, we will also use GitHub to store and share our Project Folders.
 
 ### Create a new Project Folder
 
@@ -203,7 +211,7 @@ When you click **Open** in Positron, you can choose **Open File…** or **Open F
 
  
 
-Positron treats that folder as a container for all of your work, creating a self-contained space where your scripts, data, and other files reside. This makes it easier for files to find each other (e.g., when a script reads a data file) and helps ensure that new files are saved in the right place. Keeping your work isolated to one folder (and its subfolders) makes it much easier to share the project on GitHub.
+When you open a script file by itself, Positron will not recognize that it belongs to a larger project. This can make it difficult for the script to access other files in the project, particularly when the project is moved to another computer or shared. Opening the project folder first helps ensure that everything works consistently.
 
  
 
@@ -237,9 +245,9 @@ To add two folders named ***scripts*** and ***data***:
 
 Now we will download two files and add them to your Project Folder.
 
-- [Setup.r](../scripts/Setup.R): put this file in your ***scripts*** directory
+- setup.r: put this file in your ***scripts*** directory
 
-- [Setup.csv](../data/Setup.csv): put this file in your ***data*** directory
+- setup.csv: put this file in your ***data*** directory
 
 You can either put the files in the directories using your File Explorer or you can drag-and-drop the file into the folder using ***Explorer*** in Positron (@fig-drag_drop).
 
@@ -251,11 +259,11 @@ By default, the ***Explorer*** tab in Positron shows file extensions and most hi
 
 ## Positron Basics
 
-Now we are going to execute the script file, ***Setup.R***, that we just downloaded to your Project's ***scripts*** folder*.*
+Now we are going to execute the script file, ***setup.r***, that we just downloaded to your Project's ***scripts*** folder*.*
 
  
 
-***Setup.R*** takes weather data from the other downloaded file, ***Setup.csv*** and creates boxplots showing how Wind Direction and Wind Speed relate to the Change In Temperature.
+***setup.r*** takes weather data from the other downloaded file, ***setup.csv*** and creates boxplots showing how Wind Direction and Wind Speed relate to the Change In Temperature.
 
  
 
@@ -263,7 +271,7 @@ We are executing the script to test your setup and help you become familiar with
 
 ### Open your Project folder in Positron
 
-Position remembers the last opened Project Folder, but let's start from scratch and close the project folder by clicking ***File -\> Close Folder***. Now we have a clean Positron window without anything open.
+Positron remembers the last opened Project Folder, but let's start from scratch and close the project folder by clicking ***File -\> Close Folder***. Now we have a clean Positron window without anything open.
 
  
 
@@ -281,7 +289,7 @@ There are multiple ways to open a Project Folder in Positron -- three of them ar
 
 ### Open and execute a script file in your Project
 
-To open the script file, in the Explorer tab navigate to the ***script*** folder and click on the script inside. It will open in an editor tab.
+To open the script file, in the Explorer tab navigate to the ***scripts*** folder and click on the script inside. It will open in an editor tab.
 
  
 
@@ -295,13 +303,15 @@ After the script is sourced:
 
 - The **Session** tab displays information generated from the execution of the script including ***Variables*** (e.g., ***weatherData***, ***windLabels***) and ***Plots***
 
-  - ***Sessions -\> Variables*** is often called the ***Environment***
+  - ***Sessions -\> Variables*** is called the ***Environment*** in RStudio
 
 ![Executing an R script (Source)](images/R-1-01_Source.png){#fig-source .fs}
 
+[Note: line 4 of the script opens the weather data from the data folder. This line of code will (likely) not work if you are not in the Project Folder]{.note}
+
 ### Cleaning up the Positron panes
 
-There many times where you want to clean up the panes, which can get very crowded with information from old script executions.
+There are times where you want to clean up the panes, which can get very crowded with information from old script executions.
 
 - To clean the **Console,** ***Variables***, and **Plot** panes, use the ***X*** button (underlined in @fig-source).
 
@@ -311,11 +321,11 @@ If you click ***Source*** again, the panes will once again be populated with dat
 
 ## Saving your Project Folder to GitHub
 
-We are going to save you project folder on GitHub so that it can be shared with the instructor. To complete this section, [you need to have a GitHub account](https://github.com).
+We are going to save your project folder on GitHub so that it can be shared with the instructor. To complete this section, [you need to have a GitHub account](https://github.com).
 
  
 
-[Note: Steps 4-9 are only done once per computer – they allow GitHub to authenticate your computer and your ID. Subsequent projects will only require steps 1-3 and 10-12.]{.note}
+[Note: Steps 4-9 are only done once per computer – they allow GitHub to authenticate your computer and your ID. Future projects started on this computer will only require steps 1-3 and 10-12.]{.note}
 
 ### Upload your project to GitHub
 
@@ -347,7 +357,7 @@ We are going to save you project folder on GitHub so that it can be shared with 
 
 **Back in Positron** (@fig-publish):
 
-10. In the top text box, choose to publish the project publicly or privately (for this class it does not matter) and click ***enter***
+10. In the top text box, choose to publish the project privately and click ***enter***
 
 11. Make sure all files are selected (default) and click ***OK***
 
@@ -373,7 +383,7 @@ Your project folder is now on GitHub in a repository. Let's go to your GitHub ac
 
 ![GitHub repository after publishing](images/R-1-01_GitHubRepo.png){#fig-GitHubPostPublish .fs}
 
-From here you can click on the ***script*** and ***data*** folders to see what is in them. For this class, we are not going to be using the online repository for anything except storage.
+From here you can click on the ***scripts*** and ***data*** folders to see what is in them. For this class, we are not going to be using the online GitHub repository for anything except storage.
 
 ### Inviting the instructor to your repository
 
@@ -399,19 +409,17 @@ To invite a user (or, as GitHub calls them, ***collaborator***) to your reposito
 
 ## Application
 
-This process is easier if the ***Explorer*** tab is open (e.g., @fig-drag_drop)
+This process is easier if the ***Explorer*** tab in Positron is open (e.g., @fig-drag_drop)
 
 1.  In your Project Folder, create a new script file (***File*** -\> ***New File*** -\> ***R File R*** )
 
-2.  Copy and paste this lesson's script, ***Setup.r***, to the new script.
+2.  Copy and paste this lesson's script, ***setup.r***, to the new script.
 
 3.  Change the colors in the boxplot (lines 16-19)
 
     - Here is a [comprehensive list of color names](images/rcolornames.pdf) you can use in R
 
-4.  Save the script to your ***script*** folder as ***app01.r***
-
- 
+4.  Save the script to your ***scripts*** folder as ***app01.r***
 
 {{< include ../assets/_AppInstructions_Pos.qmd >}}
 
@@ -438,7 +446,7 @@ While these approaches work immediately, they are not portable. If the script is
 
  
 
-Modern tools like **Positron** solve this problem with [project folders]{.hl}. When you open a project, Positron automatically sets the project folder as the working directory. In this setup, your script can simply use the relative path ***data/weatherData.csv*** without worrying about absolute paths. This keeps your code portable and self-contained—you can move or share the project folder, and the script will still work.
+Modern tools like **Positron** solve this problem with [project folders]{.hl}. When you open a project, Positron sets the project folder as the working directory. In this setup, your script can simply use the relative path ***data/weatherData.csv*** without worrying about absolute paths. This keeps your code portable and self-contained—you can move or share the project folder, and the script will still work.
 
 ## Extension: Run vs. Source {data-link="Extension: Run vs. Source"}
 
@@ -460,11 +468,11 @@ As R has grown, the focus has shifted towards developing well-structured code ju
 
 ## Extension: Create a standalone R script
 
-There are two ways to create script file in Positron:
+There are two ways to create a script file in Positron:
 
 1.  A standalone script
 
-2.  As part of an Project Folder
+2.  As part of a Project Folder
 
  
 
@@ -472,15 +480,11 @@ Many people use the first method.  In this class we exclusively use the second 
 
  
 
-The reason the second method is better is because a project consist of many file that need to talk each-other.  Script files will call other scripts file or read in data from data files.  In order to makes this work, the script files need to know how to find the other files. In a Project Folder, this is easy because the working directory is always the Project Folder -- and all files in the project are contained within the Project Folder.  So, you just need to look for the file relative to the Project Folder.
-
- 
-
 R Programmers often get around the lack of a Project Folder/defined working directory by setting the working directory in code using ***setwd()***.  This can work locally but becomes problematic when files are shared or moved.  Whereas, Project Folders always maintain their folder structure.
 
 ## Extension: Viewing file extensions and hidden files
 
-By default, Windows and Mac hides file extensions from you (e.g., your Word document file is listed in the file manager as ***stuff*** instead of ***stuff.docx***).  This is not convenient when you are programming as you are working with many file types (e.g., \*.txt, \*.r, \*.csv) and, many times, the only difference between the name of two files is the extension.  For instance, you might have two files called ***weather.r*** and ***weather.csv*** in your folder -- without file extensions they are both listed as **weather**.
+By default, Windows and macOS hides file extensions from you (e.g., your Word document file is listed in the file manager as ***stuff*** instead of ***stuff.docx***).  This is not convenient when you are programming as you are working with many file types (e.g., \*.txt, \*.r, \*.csv) and, many times, the only difference between the name of two files is the extension.  For instance, you might have two files called ***weather.r*** and ***weather.csv*** in your folder -- without file extensions they are both listed as **weather**.
 
  
 
@@ -492,7 +496,7 @@ This section is optional, but I would highly recommend you learn how to view all
 
 ### Viewing in newer versions of Windows 11
 
-This is easy to to do in newer versions of Windows 11:
+This is easy to do in newer versions of Windows 11:
 
 - Open the File Explorer
 
@@ -554,16 +558,9 @@ Positron, as of May 2026, has added an R package manager to the vertical bar. Th
 
 ![Positron's R Package Manager](images/R-1-01_PositronPackageMgr.png){#fig-packagemgr .fs}
 
-## Extension: Positron slow to load in Windows
-
-Positron can be slow to load the R Console after computer restarts or the computer has been on a while. On my Windows this was because Windows Defender (antivirus) scan issue. You need to exclude these folders:
-
-- c:\\Program Files\\R
-- c:\\Users\\\<username\>\\AppData\\Local\\Programs\\Positron
-
 ## Extension: Differences between Positron and RStudio
 
-Some notable difference between RStudio and Positron. This will eventual become a new document.
+Some notable differences between RStudio and Positron. This will eventual become a new document.
 
 - Default Source
 
@@ -595,4 +592,4 @@ Some notable difference between RStudio and Positron. This will eventual become 
 
   - Run command, line, or selection: Control-Enter (both)
 
-- What R calls the ***Environment***, Positron calls the ***Session*** and includes ***Plots*** within
+- RStudio's ***Environment*** pane corresponds to ***Sessions → Variables*** in Positron. The Sessions pane also includes Plots.
