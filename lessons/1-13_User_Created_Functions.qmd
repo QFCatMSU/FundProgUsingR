@@ -4,25 +4,23 @@ short: "1-13"
 # special characters for highlighting code : «»
 ---
 
-### Future changes
-
--   break up app #3
+### To-do
 
 ## Purpose
 
--   Create reusable code (a function)
+- Create reusable code (a function)
 
--   Use arguments in functions
+- Use arguments in functions
 
--   Use return values in functions
+- Use return values in functions
 
 ## Questions about the material... {#sec-downloads}
 
 The files for this lesson:
 
--   Main Script: [download the main script here](../scripts/1-13_Functions_Main.R)
+- Main Script: [download the main script here](../scripts/1-13_Functions_Main.R)
 
--   Function Script: [download the function script here](../scripts/1-13_Functions_Only.R)
+- Function Script: [download the function script here](../scripts/1-13_Functions_Only.R)
 
  
 
@@ -54,7 +52,7 @@ Broadly, there are three types of functions in R:
 
 1\) Base-R: these are function that come with R (e.g., ***mean(), median(), boxplot(), cat()***)
 
--   We covered these in lesson 1-05, and there is more here: [Extension: The R-base mean() function](#sec-r-base-mean)
+- We covered these in lesson 1-05, and there is more here: [Extension: The R-base mean() function](#sec-r-base-mean)
 
 2\) Packages: extensions of R (e.g., ***ggplot2***, ***tidyverse*** – covered later in class)
 
@@ -64,35 +62,35 @@ Broadly, there are three types of functions in R:
 
 There are two script files in this lesson:
 
--   ***1-13_Functions_Only.R***: This script contains only user-generated functions
+- ***1-13_Functions_Only.R***: This script contains only user-generated functions
 
--   ***1-13_Functions_Main.R***: The main script that makes use of the functions in ***1-13_Functions_Only.R***
-
-So far we have used base-R functions. Now we are going to create our own (user-generated) functions. In general user-created functions are put in a separate script. This is done so that the functions can be used by multiple scripts, just like base-R functions can be used by any script.
+- ***1-13_Functions_Main.R***: The main script that makes use of the functions in ***1-13_Functions_Only.R***
 
  
 
-Because the functions are in a separate script, we must first read (***source***) the functions script from the main script before we can use the functions:
+So far we have used base-R functions. Now we are going to create our own (user-generated) functions. In general user-created functions are put in a separate script so that the functions can be used by multiple scripts – just like base-R functions can be used by any script.
 
  
 
-This line in ***1-13_Functions_Main.R*** executes all code within the script ***1-13_Functions_Only.R*** (assuming it is in the ***scripts*** folder inside your project folder):
+Because the functions are in a separate script, we must first read (i.e., ***source***) the functions script from the main script before we can use the functions. This line in ***1-13_Functions_Main.R*** executes all code within the script ***1-13_Functions_Only.R*** (assuming it is in the ***scripts*** folder inside your project folder):
 
-``` r
+``` {.r tag="1-13_Functions_Main.R"}
 source("scripts/1-13_Functions_Only.R");
 ```
 
-R will put the three functions from ***1-13_Functions_Only.R*** into the ***Environment***:
+R will put the three functions from ***1-13_Functions_Only.R*** into ***Variables*** -\> ***Functions***:
 
-``` {.r tab="Environment"}
-hello_you:   function (who, feeling_good = TRUE)
+``` {.r tab="Variables"}
+hello_you:        function (who, feeling_good = TRUE)
 mean_advanced:    function (vec, removeNA = FALSE)
-mean_simple:  function (vec)
+mean_simple:      function (vec)
 ```
 
-Functions, like variables, are named objects that store information. The difference is that [variables store values]{.hl} whereas [functions store script]{.hl}. User-generated functions must be in the ***Environment*** before they can be used.
+![Function list inside Variables](images/R-1-13_FunctionList.png){#fig-functionList .fs}
 
-### Clearing the Environment
+Functions, like variables, are named objects that store information. The difference is that [variables store values]{.hl} whereas [functions store script]{.hl}. User-generated functions must be in ***Variables*** before they can be called.
+
+### Clearing the environment (Variables)
 
 In all the precious lessons, every script includes this code at the top:
 
@@ -100,7 +98,7 @@ In all the precious lessons, every script includes this code at the top:
  rm(list=ls())
 ```
 
-The purpose of this code is to clear out your ***Environment*** so that your script has a clean slate. In reality, it is to force programmers to include all the resources they need to run a script inside the script they are running (i.e., make the script self-contained). However, function scripts are resources for the main script and calling `rm(list=ls())` from the function script would clear the ***Environment*** of variables declared in the main script. [A function script should never clear the Environment]{.hl}.
+The purpose of this code is to clear out the environment (***Variables)*** so that your script has a clean slate. In reality, it is to force programmers to include all the resources they need to run a script inside the script they are running (i.e., make the script self-contained). However, function scripts are resources for the main script and calling `rm(list=ls())` from the function script would clear the variables declared in the main script. [A function script should never clear the environment]{.hl}.
 
 ## Function components
 
@@ -134,20 +132,22 @@ Functions, just like ***if()*** and ***for()***, have codeblocks attached to the
 
 A function codeblock operates like any other R code with two exceptions:
 
--   The arguments in the function call (e.g., ***who*** and ***feeling_good***) are variables used in the codeblock.
+- The arguments in the function call (e.g., ***who*** and ***feeling_good***) are variables used in the codeblock.
 
--   Functions usually return a value (e.g., ***msg***) to the caller using ***return()***.
+- Functions usually return a value (e.g., ***msg***) to the caller using ***return()***.
+
+[Extension: functions with implicit return values]
 
 ### Setting argument values
 
-***hello_you()*** is in the Environment so we can now call it in ***1-13_Functions_Main.R***. Let's first call the function using only the ***who*** argument:
+***hello_you()*** is in ***Variables*** so we can now call it in ***1-13_Functions_Main.R***. Let's first call the function using only the ***who*** argument:
 
 ``` {.r tag="1-13_Functions_Main.R"}
 hi1 = hello_you("Bob");
 hi2 = hello_you(who="Charlie");
 ```
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 hi1: "Hello, Bob"
 hi2: "Hello, Charlie"
 ```
@@ -160,7 +160,7 @@ In both cases, the function call is assigned to a variable (***hi1***, ***hi2***
 
  
 
-[Note: if ***hello_you()*** is in the ***Environment***, then you can also call it in the ***Console***:]{.note}
+[Note: if ***hello_you()*** is in ***Variables***, then you can also call it in the ***Console***:]{.note}
 
 ``` {.r tab="Console"}
 > hello_you("Brad")
@@ -177,9 +177,9 @@ Most functions in R have default values for some of the argument. In ***hello_yo
 
  
 
-Looking at the ***Help*** for ***boxplot()***, we see that the **Default S3 Method** has many arguments but all of them, except ***x***, has a default value. ***x*** is the data and the rest of the argument are tweaks to the function.
+Looking at the ***Help*** for ***boxplot()*** (`?boxplot` in ***Console***), we see that the **Default S3 Method** has many arguments but all of them, except ***x***, has a default value. ***x*** is the data, which the caller needs to provide, and the rest of the argument are optional tweaks to the function.
 
-``` r
+``` {.r tab="Help"}
 ## Default S3 method:
 boxplot(«x», ..., range = 1.5, width = NULL, varwidth = FALSE,
         notch = FALSE, outline = TRUE, names, plot = TRUE,
@@ -196,9 +196,14 @@ Default values are generally what the programmer consider to be the most common 
 
 If someone is not feeling good, they change the value for the ***feeling_good*** argument:
 
-`{.r 1-13_Functions_Main.R=""} hi3 = hello_you("David", feeling_good=FALSE); hi4 = hello_you(who="Evelyn", feeling_good=FALSE); hi5 = hello_you("Frank", FALSE); hi6 = hello_you(feeling_good=FALSE, who="George");`
+``` {.r tab="1-13_Functions_Main.R"}
+hi3 = hello_you("David", feeling_good=FALSE);
+hi4 = hello_you(who="Evelyn", feeling_good=FALSE);
+hi5 = hello_you("Frank", FALSE);
+hi6 = hello_you(feeling_good=FALSE, who="George");
+```
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 hi3: "Hello, David, I'm sorry you are not feeling well today!"
 hi4: "Hello, Evelyn, I'm sorry you are not feeling well today!"
 hi5: "Hello, Frank, I'm sorry you are not feeling well today!"
@@ -228,7 +233,7 @@ For many R functions, the first argument is the data, and often left unnamed, wh
 hi3 = hello_you("David", feeling_good=FALSE);
 ```
 
-In general, I would argue that arguments beyond the first should be named for readability – especially when you have functions with many arguments.
+In general, I would argue that arguments beyond the first should be named for readability.
 
 ## Function header
 
@@ -238,21 +243,21 @@ The other two functions in ***1-13_Functions_Only.R*** calculate the mean of a v
 
 The four components of two mean functions are:
 
--   **name**: ***mean_simple()*** and ***mean_advanced()***
+- **name**: ***mean_simple()*** and ***mean_advanced()***
 
--   **arguments**:
+- **arguments**:
 
-    -   ***mean_simple()*** has one: ***vec***
+  - ***mean_simple()*** has one: ***vec***
 
-    -   ***mean_advanced()*** has two: ***vec*** and ***removeNA***
+  - ***mean_advanced()*** has two: ***vec*** and ***removeNA***
 
--   **codeblock**: everything between ( **{** ) and ( **}** ) -- this is the code that gets executed when the function is called
+- **codeblock**: everything between ( **{** ) and ( **}** ) -- this is the code that gets executed when the function is called
 
--   **return value**: both functions return the mean value using ***return()***
+- **return value**: both functions return the mean value using ***return()***
 
 ## Using the mean functions
 
-In the ***Environment***, we see that ***mean_simple()*** has one argument, ***vec***, that does not have a default value.
+In ***Variables***, we see that ***mean_simple()*** has one argument, ***vec***, that does not have a default value.
 
  
 
@@ -305,9 +310,9 @@ anotherVec = c(7, -7, 10, -8);
 meanSimp5 = mean_simple(vec=anotherVec);        # can use a predefined vector
 ```
 
-Each call to the function ***mean()*** passes in a vector of values for the ***vec*** argument and saves the return value to a variable (***ret2a***, ***ret2b***...). In the ***Environment*** we can see the return values stored in the variables.
+Each call to the function ***mean()*** passes in a vector of values for the ***vec*** argument and saves the return value to a variable (***ret2a***, ***ret2b***...). In ***Variables*** we can see the return values stored in the variables.
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 meanSimp1: 4.75 
 meanSimp2: NA_real_
 meanSimp3: 49
@@ -371,11 +376,11 @@ mean_advanced = function(vec, removeNA = FALSE)
 There are three possible situations, hence three parts to the ***if-else-if*** structure:
 
 1.  `if(is.na(vec[i]) == FALSE)  # The current vec value is not NA`
-    -   The ***i***^th^ value is not ***NA*** (i.e., it's a number), so add the number to the total
+    - The ***i***^th^ value is not ***NA*** (i.e., it's a number), so add the number to the total
 2.  `else if (removeNA == TRUE)  # We have a NA value and want to remove it`
-    -   ignore the ***NA*** value and add 1 to the number of ***NA*** values
+    - ignore the ***NA*** value and add 1 to the number of ***NA*** values
 3.  `else if (removeNA == FALSE) # We have a NA value and don't want to remove it`
-    -   at this point, we know the return value has to be ***NA*** – so return ***NA***
+    - at this point, we know the return value has to be ***NA*** – so return ***NA***
 
 ### return() ends the function
 
@@ -403,9 +408,9 @@ meanAdv4 = mean_advanced(vec=c(6,2, NA, 8,3), removeNA = TRUE);  # 4.75
 meanAdv5 = mean_advanced(vec=c(6,2,8,3, 75,200)); # 49
 ```
 
-Each line of code above calls the function ***mean_advanced()***, passes in values for one or more arguments, and saves the return value from the function to a variable (***ret3a***, ***ret3b***...). In the ***Environment*** we can see the return values stored in the variables.
+Each line of code above calls the function ***mean_advanced()***, passes in values for one or more arguments, and saves the return value from the function to a variable (***ret3a***, ***ret3b***...). In ***Variables*** we can see the return values stored in the variables.
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 meanAdv1:  4.75 
 meanAdv3:  NA_real_
 meanAdv4:  4.75
@@ -420,13 +425,13 @@ meanAdv5:  49
 
 a.  Create two scripts:
 
-    -   a functions script named ***app1-13_functions.r*** that contains the functions created in this application
+    - a functions script named ***app1-13_functions.r*** that contains the functions created in this application
 
-    -   a main script named ***app1-13.r*** where you will answer questions in comments and test the functions created in ***app1-13_functions.r***
+    - a main script named ***app1-13.r*** where you will answer questions in comments and test the functions created in ***app1-13_functions.r***
 
 b.  ***source()*** your functions script from the main script
 
-c.  [Make sure you thoroughly test all the functions you create in your main script.]{.hl} I want to see the test code in ***app1-13.r***.
+c.  Make sure you thoroughly test all the functions you create in your main script. [I want to see the test code in ***app1-13.r***]{.hl}.
 
  
 
@@ -444,37 +449,39 @@ d.  Under what circumstances, if any, will this line ***not*** be executed?
 meanVal = vecAdded / ( length(vec) - numNA);
 ```
 
-3\) Create a function that returns either the standard deviation (default) or variance of a vector:
+3\) Create a function that take a vector of numeric values and returns either the standard deviation or variance of the values:
 
--   There should be two arguments: (1) the vector and (2) something that allows the caller choose whether they want the standard deviation or the variance of the vector.
+- There should be two arguments: (1) the numeric vector and (2) something that allows the caller choose whether they want the standard deviation or the variance of the vector.
 
--   Do not use ***var()*** or ***sd()*** – use your own formula. You can use the code from the application in lesson 1-03 as a starting point.
+- Make standard deviation the default for the second argument
+
+- Do not use ***var()*** or ***sd()*** – use your own formula. You can use the code from the application in lesson 1-03 as a starting point.
 
  
 
 4\) Create a function that converts a temperature from either Celsius to Fahrenheit (default) or Fahrenheit to Celsius
 
--   The conversion from Celsius to Fahrenheit is: $F=\frac{9}{5} C+32$
+- The conversion from Celsius to Fahrenheit is: $F=\frac{9}{5} C+32$
 
--   The user needs to pass in two arguments: (1) the temperature value and (2) which direction they want to convert
+- The user needs to pass in two arguments: (1) the temperature value and (2) which direction they want to convert
 
  
 
 5\) Create a function that takes a single number from 0 to 100 and returns a grade from A to F. 
 
--   Return an error if the number is less than 0 and return a different error if the number is greater than 100.
+- Return an error if the number is less than 0 and return a different error if the number is greater than 100.
 
  
 
 6\) Create a function that takes a vector of numbers and returns the percentage of values that are above 60.
 
--   Have the function ignore values less than 0 or greater than 100
+- Have the function ignore values less than 0 or greater than 100
 
--   Test the function with 25 random numbers from -20 to 120
+- Test the function with 25 random numbers from -20 to 120
 
-    -   `sample(-20:120, size=25);`
+  - `sample(-20:120, size=25);`
 
-{{< include ../assets/_AppInstructions.qmd >}}
+{{< include ../assets/_AppInstructions_Pos.qmd >}}
 
 ## Extension: Functions without arguments
 
@@ -489,7 +496,7 @@ vec1 = c();         # a vector that initially has no values (an empty vector)
 vec2 = c(5,2,9,1);  # a vector with four values
 ```
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 vec1: NULL
 vec2: num [1:4] 5 2 9 1
 ```
@@ -512,7 +519,7 @@ You could also call ***cat()*** without any arguments, and R will display nothin
 
 For a little refresher of R-base functions and their components, let's look at the built-in R function ***mean()***. When calling a function, there are three things the caller must know: name, arguments, and return value. The ***Help*** tab for a function gives these:
 
-![Name, arguments, and return value for the function mean() in the Help tab](images/clipboard-662320927.png){#fig-meanFunction .fs}
+![Name, arguments, and return value for the function mean() in the Help tab](images/R-1-13_FunctionComponents.png){#fig-meanFunction .fs}
 
 ### Name
 
@@ -530,7 +537,7 @@ The name of the function in @fig-meanFunction is ***mean()***. When referring to
 
 In the ***Help*** tab (@fig-meanFunction) we see that the ***Default S3 Method*** (the most commonly used method) for ***mean()*** has three arguments (***x***, ***trim***, ***na.rm***).
 
-``` r
+``` {.r tab="Help"}
 mean(x, trim = 0, na.rm = FALSE, ...)
 ```
 
@@ -568,17 +575,62 @@ meanBase3 = mean(x=testVector, na.rm=TRUE);   # remove NAs
 meanBase4 = mean(x=testVector, na.rm=TRUE, trim=0.1);  # remove NAs and trims high and low value
 ```
 
-In the ***Environment*** we can see the return values stored in the variables.
+In ***Variables*** we can see the return values stored in the variables.
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 meanBase1: NA_real_ 
 meanBase2: NA_real_ 
 meanBase3: -12 
 meanBase4: 10
 ```
 
--   ***meanBase1*** and ***meanBase2*** are ***NA_real*** because there was an unignored ***NA*** value in the vector and we did not choose to remove the ***NA***. [note: ***NA_real\_*** means the value is ***NA*** but would be a real number if it was not ***NA***.]{.note}
+- ***meanBase1*** and ***meanBase2*** are ***NA_real*** because there was an unignored ***NA*** value in the vector and we did not choose to remove the ***NA***. [note: ***NA_real\_*** means the value is ***NA*** but would be a real number if it was not ***NA***.]{.note}
 
--   ***meanBase3*** is **-12**, the mean of the values when the ***NA*** is removed
+- ***meanBase3*** is **-12**, the mean of the values when the ***NA*** is removed
 
--   ***meanBase4*** is **10**, the mean of the values when the high (15) and low (-100) values are also removed. [Note: trim=0.1 means trim top and bottom 10%.]{.note}
+- ***meanBase4*** is **10**, the mean of the values when the high (15) and low (-100) values are also removed. [Note: trim=0.1 means trim top and bottom 10%.]{.note}
+
+## Extension: functions with implicit return values
+
+You quite often see R functions without any ***return()*** statement. This is because R functions implicitly return the last called variable. So ***mean_simple()*** could be written like this:
+
+``` r
+mean_simple = function(vec)
+{ 
+  vecAdded = 0; ### state variable -- starts at 0
+
+  ### Use the for loop to cycle through all the values in vec and add them to vecAdded
+  for(i in 1:length(vec))
+  {
+    ### Adds the next value in vec
+    vecAdded = vecAdded + vec[i];
+  }
+
+  ### Divide the total value by the number of values to get the mean
+  meanVal = vecAdded / length(vec);  # meanVal is implicitly returned ... because it is the last called variable
+} 
+```
+
+Or, often, you will see this:
+
+``` r
+mean_simple = function(vec)
+{ 
+  vecAdded = 0; ### state variable -- starts at 0
+
+  ### Use the for loop to cycle through all the values in vec and add them to vecAdded
+  for(i in 1:length(vec))
+  {
+    ### Adds the next value in vec
+    vecAdded = vecAdded + vec[i];
+  }
+
+  ### Divide the total value by the number of values to get the mean
+  meanVal = vecAdded / length(vec);
+
+  ### implicitly return the mean value to the caller
+  meanVal;
+} 
+```
+
+I consider this a bad habit – when programming, you want to be explicit with your code. That means if you want to return a value to caller, you explicitly say that you want to return the value by using ***return()***. This both avoids confusion and allows for more robust functions – we will see in future lesson that there can be multiple ***return()*** in a function.

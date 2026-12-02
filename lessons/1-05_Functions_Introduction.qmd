@@ -8,32 +8,34 @@ short: "1-05"
 
 ## Purpose
 
-Explain how functions works and how to use the ***Help*** tab in RStudio.  The presentation of functions in R is inconsistent but it is very useful to understand how to read a function help page.
+- Using function arguments
+
+- Using help in Positron to find information about functions
 
 ### Files
 
 The [script for the lesson is here](../scripts/1-05_FunctionsIntroduction.R)
 
--   Save the linked script file to the ***scripts*** folder in your Class Project
--   All the code in this lesson is sequentially placed in the script
+- Save the linked script file to the ***scripts*** folder in your Project Folder
+- All the code in this lesson is sequentially placed in the script
 
 The data used in this lesson, [twoWeekWeatherData.csv](../data/twoWeekWeatherData.csv)
 
--   Save the linked data file to the ***data*** folder in your Class Project
+- Save the linked data file to the ***data*** folder in your Project Folder
 
 ## Functions
 
 In the last lesson we used two functions in R:
 
--   ***read.csv():*** open up a CSV file and read in the data
+- ***read.csv():*** open up a CSV file and read in the data
 
--   ***seq()***: create a configurable sequence of numbers
+- ***seq()***: create a configurable sequence of numbers
 
 [note: we usually put ***( )*** after the name of a function to differentiate it from a variable]{.note}
 
  
 
-Functions are standalone scripts designed to do some repeatable operations.  A function almost always takes inputs (i.e., arguments) and sends a response (i.e., return value).
+Functions are standalone scripts designed to do some repeatable operations.  A function almost always takes [arguments]{.hl}, which are variables used by the function that are set by the caller, and sends back to the caller a [return value]{.hl}.
 
  
 
@@ -50,9 +52,9 @@ weatherData = read.csv(file="data/twoWeekWeatherData.csv",
 Calling **read.csv()** to get data from **twoWeekWeatherData.csv** and save it to **weatherData**
 :::
 
-The inputs (arguments) are the values for ***file, sep,*** and ***header***.
+The arguments are the values for ***file, sep,*** and ***header***.
 
-The response (return value) is the data from the CSV file and gets saved to the variable ***weatherData***.
+The return value is the data from the CSV file and gets saved to the variable ***weatherData***.
 
  
 
@@ -62,13 +64,13 @@ In the case of ***seq()***:
 seq1 = seq(from=1, to=10, by=3);
 ```
 
-The inputs (arguments) are the values for ***from, to, and by***.
+The arguments are the values for ***from, to, and by***.
 
-The response (return value) is the sequence of numbers that gets saved to the variable ***seq1***.
+The return value is the sequence of numbers that gets saved to the variable ***seq1***.
 
 ## Arguments
 
-In programming, the values you pass into a function (e.g., ***file, sep,*** and ***header***) are called [arguments]{.hl} of the function.  Arguments are added to the function call to tweak the operation of the function -- arguments act like the knobs and dials for a function.
+In programming, the values you pass into a function (e.g., ***file, sep,*** and ***header***) are called [arguments]{.hl} of the function.  Arguments are added to the function call to tweak the operation of the function.
 
  
 
@@ -96,33 +98,39 @@ medianVal1 = median(vec1);
 
  
 
-And the ***Environment*** shows the return value, saved to ***medianVal1***, is **6**
+And ***Variables*** shows the return value, saved to ***medianVal1***, is **6**
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 medianVal1:   6
 ```
 
 ### Help for median()
 
-Now let's use RStudio's ***Help*** tab to go behind-the-scenes of ***median()***.  RStudio ***Help*** tab is a useful resource for finding out more information on functions. The information that appears in Help is from the latest R documentation. If you do an internet search, you will often get older documentation. [Note: the Help window is using the website <https://search.r-project.org/>.]{.note}
+In Positron, you can access the Help pages for functions by typing `?function_name` in the Console. So, for the case of median:
+
+``` {.r tab="Console"}
+?median
+```
+
+When you hit ***enter***, the ***Help*** tab in Positron opens up to the help page for ***median()***:
+
+![The median function in the Help tab in Positron](images/R-1-04_MedianHelp.png){#fig-median .fs}
 
  
 
-If we type ***median*** in the search bar we get this:
+The ***Help*** page shows that ***median()*** has two arguments:
 
-![The median function in the Help tab in RStudio](images/R-1-04b_median.png){#fig-median .fs}
+- ***x***: the vector that you want to find the median for
 
- 
-
-The ***Usage*** part of the ***Help*** page shows that ***median()*** has two arguments:
-
--   ***x***: the vector that you want to find the median for
-
--   ***na.rm***: a TRUE/FALSE value that determines how to handle ***NA*** values in the vector. **NA** means Not Available and usually indicates a problem with the data.
+- ***na.rm***: a TRUE/FALSE value that determines how to handle ***NA*** values in the vector. **NA** means Not Available and usually indicates a problem with the data.
 
  
 
-[Note: the ( ... ) can be ignored -- it is R indicating that this function can be expanded with more arguments]{.note}
+[Note: the ( ... ) in ***Arguments*** can be ignored -- it is R indicating that this function can be expanded with more arguments]{.note}
+
+#### Help tab for function
+
+The ***Help*** tab is a useful resource for finding out more information on functions. The information that appears in Help is from the latest R documentation. If you do an internet search, you will often get older documentation. [Note: the Help window is using the website <https://search.r-project.org/>.]{.note}
 
 ### Skipping argument names
 
@@ -144,7 +152,7 @@ medianVal1b = median(x=vec1);
 
 And the return value will be the same:
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 medianVal1:   6
 medianVal1b:  6
 ```
@@ -155,7 +163,7 @@ The other argument in ***median()***, ***na.rm***, has a default value of ***FAL
 
  
 
-Our first example did not have an **NA** values, let's create a vector with an **NA** value in it:
+Our first example did not have any **NA** values, let's create a vector with an **NA** value in it:
 
 ``` r
 vec2 = c(3,4,5,NA,6,21,45,61);
@@ -167,9 +175,9 @@ And then use that as an argument for ***median()***:
 medianVal2 = median(x=vec2);
 ```
 
-If there is an **NA** value in a vector then, for most mathematical functions in R, the return value will be **NA**. The median of a vector with **NA** values is always **NA_real\_**. **NA_real\_** means that median cannot be determined but would be a real number if it could be determined.
+If there is an **NA** value in a vector then, for most mathematical functions in R, the return value will be **NA**. The median of a vector with **NA** values is always **NA_real\_**. **NA_real\_** means that median cannot be calculated but would be a real number if it could.
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 medianVal2:   NA_real_
 ```
 
@@ -187,7 +195,7 @@ medianVal2b = median(x=vec2, na.rm=TRUE);
 
 Now the **NA** in the vector is ignored and we get the same median value as before:
 
-``` {.r tab="Environment"}
+``` {.r tab="Variables"}
 medianVal2b:   6
 ```
 
@@ -206,13 +214,17 @@ My general recommendation is to always use argument names beyond the first agume
 
 ## Help seq()
 
-Unfortunately, the ***Help*** for functions can contain many abstractions and extraneous information. Throughout this course, we will open up the ***Help*** menu for new functions to get you more familiar with the abstractions.
+Let's look at the function ***seq()*** by typing `?seq` in the ***Console*** and pressing ***enter***.
+
+``` {.r tab="Console"}
+?seq
+```
+
+![The Help page for the seq() function](images/R-1-04_SeqHelp.png){#fig-seq .fs}
 
  
 
-Let's look at the function ***seq()***:
-
-![The Help page for the seq() function](images/R-1-04b_seq.png){#fig-seq .fs}
+The ***Help*** for functions can contain many abstractions and extraneous information (especially for beginners). Throughout this course, we will open up the ***Help*** menu for new functions to get you more familiar with the abstractions.
 
  
 
@@ -220,7 +232,7 @@ When you see ***Default S3 Method***, that is most likely the version of the fun
 
 ### The arguments and defaults
 
-***seq()*** has 5 arguments: ***from, to, by, length.out,*** and ***along.with***.  We are going to ignore ***along.with***, which is not needed nor very useful.
+***seq()*** has 5 arguments: ***from, to, by, length.out,*** and ***along.with***.  We are going to ignore ***along.with***, which is not needed.
 
  
 
@@ -234,15 +246,13 @@ seq(from = 1, to = 1, by = ((to - from)/(length.out - 1)),
 
 ***seq()*** essentially is solving for this equation:
 
-$$
-by=\frac{\text{ to }-\text{ from }}{\text{ length.out }-1}
-$$
+$$by=\frac{\text{ to }-\text{ from }}{\text{ length.out }-1}$$
 
 There are four variables in the equation and [you have to give exactly three out of four of them as arguments]{.hl}.  ***seq()*** will rearrange the formula, calculate the unknown fourth variable, and create the sequence.
 
  
 
-[note: every argument in ***seq()*** has a default value, meaning you can call ***seq()*** without any arguments. The result is not useful, though – but worth a try.]{.note}
+[note: every argument in ***seq()*** has a default value, meaning you can call ***seq()*** without any arguments. The result is not useful, though – but it is worth trying.]{.note}
 
 ### **seq()** examples
 
@@ -254,8 +264,8 @@ seq1 = seq(from=1, to=10, by=3);   # will have 4 values
 
 and give you the sequence:
 
-``` {.r tab="Environment"}
-seq1: num[1:5] 1 4 7 10
+``` {.r tab="Variables"}
+seq1: 1 4 7 10    num [5]
 ```
 
 ***length.out*** allows you to set the number of values in the sequence.  You can also set ***length.out*** to a value, but then you can only use 2 of these 3 arguments: ***from***, ***to***, and ***by***.
@@ -270,19 +280,27 @@ seq2 = seq(from=1, to=10, length.out=5);
 
 Then you get 5 evenly spaced number starting with 1 and ending with 10
 
-``` {.r tab="Environment"}
-seq2:   num[1:5] 1 3.25 5.5 7.75 10
+``` {.r tab="Variables"}
+seq2:   1 3.25 5.5 7.75 10    num [5]
 ```
 
 ## read.csv() expanded
 
-When you go to the ***Help*** page for ***read.csv()***, you are taken to the ***Help*** page for ***read.table()***. This is because ***read.csv()*** is a version of the function ***read.table()***.  In other words, ***read.csv()*** is ***read.table()*** with different default values for the arguments. The different argument values are underlined in @fig-readcsv.
+When you go to the ***Help*** page for ***read.csv()*** (@fig-readcsv), you are taken to the ***Help*** page for ***read.table()***. This is because ***read.csv()*** is a modified version of the function ***read.table()***. In other words, ***read.csv()*** starts with all of the arguments/values in ***read.table()*** and then modifies some of them.
 
  
 
-For instance, the default value for ***sep*** (the separator between data) is a space in ***read.table()*** and a comma in ***read.csv()***.  ***read.csv()*** uses all the argument from ***read.table()*** and changes some of argument value (the arguments underlined below).
+For instance, the default value for ***sep*** (the separator between data) is a space in ***read.table()*** and a comma in ***read.csv()***.  ***read.csv()***. ***header*** is used by default (***FALSE***) in ***read.table()*** but are (***TRUE***) in ***read.csv()***.
 
-![Using the Help tab in RStudio to look up functions (and a remainder that arguments are sometimes called parameters)](images/R-1-04_ReadCsv_Help.png){#fig-readcsv .fs}
+ 
+
+``` {.r tab="Console"}
+?read.csv
+```
+
+![The Help page for read.table() contains the help for read.csv()](images/R-1-04_ReadCsvHelp-2.png){#fig-readcsv .fs}
+
+[note: I am not sure why ***read.csv()*** repeats arguments that have the same values in ***read.table()*** (e.g., ***quote***, ***dec***)]{.note}
 
 ### read.csv arguments
 
@@ -290,21 +308,21 @@ When you call ***read.csv()***, you can use any of the argument from ***read.tab
 
  
 
-And there are a lot of arguments in ***read.table().*** The majority of these arguments rarely need to be changed from their default value.
+There are a lot of arguments in ***read.table().*** The majority of these arguments rarely need to be changed from their default value.
 
  
 
 Most of the arguments in ***read.table()*** look cryptic and you will probably never have to use them. A couple that are easier to understand:
 
--   ***decimal***: the character that represents a decimal in the decimal number.  You might need to change this to a comma ( , ) if you get data from Europe
+- ***decimal***: the character that represents a decimal in the decimal number.  You might need to change this to a comma ( , ) if you get data from Europe
 
--   ***comment.char***: the character after which everything on the line is a comment (i.e., not data)
+- ***comment.char***: the character after which everything on the line is a comment (i.e., not data)
 
-    -   notice that ***read.csv()*** has no ***comment.char*** whereas ***read.table()*** uses ( **\#** ) as the default ***comment.char***
+  - notice that ***read.csv()*** has no ***comment.char*** whereas ***read.table()*** uses ( **\#** ) as the default ***comment.char***
 
 ### Required arguments and default arguments
 
-***file*** is an argument that is not set equal to anything in ***read.table()*** or ***read.csv()***.  This is because ***file*** must be supplied by the user --[**file** is the only required argument]{.hl} in either of these functions*.*  This should make sense as there is no point in calling ***read.table()*** / ***read.csv()*** without a data file.
+***file*** is an argument that is not set equal to anything in ***read.table()*** or ***read.csv()***.  This is because ***file*** must be supplied by the user --[**file** is (almost always) the only required argument]{.hl} in either of these functions*.*  This should make sense as there is no point in calling ***read.table()*** / ***read.csv()*** without a data file.
 
  
 
@@ -318,9 +336,18 @@ In fact, the following code will produce the same results as the earlier ***read
 weatherData2 = read.csv(file = "data/twoWeekWeatherData.csv");
 ```
 
-If you look in the ***Environment*** tab the values for ***weatherData*** and ***weatherData2*** are exactly the same.
+If you look in ***Variables*** the values for ***weatherData*** and ***weatherData2*** are exactly the same.
 
-![Expanding weatherData and weatherData2 in the Environment tab](images/R-1-05-weatherdata.png){#fig-weatherdata .fs}
+![Expanding weatherData and weatherData2 in ***Variables***](images/R-1-05-weatherdatas.png){#fig-weatherdata .fs}
+
+### Arguments without default values
+
+There are four arguments in ***read.table()*** without default values (@fig-readcsv) : ***files***, ***row.names***, ***col.names***, and ***text***. You need to read the description in the argument section to find out how the function determines these values. For ***text***, the description reads:
+
+> character string: if file is not supplied and this is, then data are read from the value of text via a text connection. Notice that a literal string can be used to include (small) data sets within R code. 
+
+ \
+This mean that you can pass in a character string as the data instead of using a file. This is very rare, hence why ***text*** is near the bottom of the arguments. So, technically speaking, [either ***file*** or ***text*** is required to have a value]{.hl}.
 
 ### The other arguments (aside from ***file***)
 
@@ -338,33 +365,35 @@ In my original call to ***read.csv()***, the arguments ***sep=","*** and ***head
 
 1\. Create this sequence: ***13, 9, 5, 1, -3, -7, -11*** using ***seq()***.
 
--   Come up with two more ways (three in all) to produce the same sequence using ***seq(),*** but changing the arguments (***from, by, to, length.out***). 
+- Come up with two more ways (three in all) to produce the same sequence using ***seq(),*** but changing the arguments (***from, by, to, length.out***). 
 
  
 
-2\. Explain, in comments, why you get an error if you try to use all four arguments (***from, by, to, length.out***)
+2\. Explain, in comments, why you get an error if you try to use all four arguments in ***seq()***: ***from, by, to, length.out***
 
  
 
-3\. In comments answer: In ***read.csv()***, what are the default values for ***row.names***, ***na.strings***, ***fill*** , and ***comment.char***? [Note: some are defined in ***read.table()***, some are defined in ***read.csv()***.]{.note}
+3\. In comments answer: In ***read.csv()***, what are the default values for ***row.names***, ***na.strings***, ***fill*** , and ***comment.char***?
+
+[Note: one argument is defined in ***read.table()***, two are defined in ***read.csv(),*** and one you need to read the description.]{.note}
 
  
 
 4\. Find the log (base 5) of this vector: **c(0.04, 0.2, 25, 125)** using the ***log()*** function
 
--   Use the ***Help*** tab to find out more about the ***log()*** function
+- Use the ***Help*** tab to find out more about the ***log()*** function
 
--   The answer is: **-2, -1, 2, 3** (so you can check)
+- The answer is: **-2, -1, 2, 3** (so you can check)
 
--   [note: the default value for ***base*** is **exp(1)** = e^1^ = e = 2.71828... (i.e., the natural logarithm)]{.note}
+- [note: the default value for ***base*** is **exp(1)** = e^1^ = e = 2.71828... (i.e., the natural logarithm)]{.note}
 
  
 
 5\. Properly read in [this CSV file](../data/twoWeekWeatherData_Comma.csv) of the same two week weather data but:
 
--   commas are used in place of decimals in precipitation column
+- commas are used in place of decimals in precipitation column
 
--   spaces are used to separate variables (instead of commas)
+- spaces are used to separate variables (instead of commas)
 
 Save the data to a dataframe name ***WD_Comma***
 
@@ -372,15 +401,15 @@ Save the data to a dataframe name ***WD_Comma***
 
 6\. Call the function ***factor()*** twice, passing in (1) the column ***date*** and (2) the column ***noonCondition*** as the argument and answer the following in comments:
 
--   How many factors levels does the ***noonCondition*** column have? 
+- How many factors levels does the ***noonCondition*** column have? 
 
--   How many factors levels does the ***date*** column have?
+- How many factors levels does the ***date*** column have?
 
--   What is a factor level?
+- What is a factor level?
 
  
 
-{{< include ../assets/_AppInstructions.qmd >}}
+{{< include ../assets/_AppInstructions_Pos.qmd >}}
 
 ## Trap: Forgetting to pass in a vector to median
 
@@ -409,7 +438,7 @@ Both produce the correct answer, **3.5**.
 
 A mistake people often make is to forget to put the numbers into a vector by using ***c()***, they do this instead:
 
-```         
+``` {.r tab="Console"}
 > median(3,4,6,2,7,10) 
 [1] 3
 ```

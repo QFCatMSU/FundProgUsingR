@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2-14: Breakpoints</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lessons/2-15_Debug_External_Scripts.html" rel="next">
+<link href="../lessons/2-13_Lists.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a2647b6886050aaca61ed2f2a2e5c67d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search",
+    "search-box-placeholder": "Search All Lessons"
+  }
+}</script>
+<link rel="shortcut icon" href="https://qfcatmsu.github.io/assets/images/qfc_icon.png">
+<script>mod=true;</script>
+<script src="https://qfcatmsu.github.io/assets/quarto/qfc_styles.js"></script>
+
+
+<link rel="stylesheet" href="https://qfcatmsu.github.io/assets/quarto/qfc_styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">2-14: Breakpoints</h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="quarto-sidebar-header"><div class="sidebar-header-item">
+<p>I, Charlie, will be working in Vietnam from Oct 22 to Dec 10 – so expect emails at weird times!</p>
+</div></div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><b style="color:darkred;">Fundamentals of Programming class</b></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/0-01-IntroductionAndSyllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction and Syllabus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><b>Part 1: Basic Programming</b></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-01_ProjectFolders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-01: Project Folders</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-02-Variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-02: Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-03_Mathematical_Operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-03: Mathematical Operations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-04_Vectors_And_Data_Frames.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-04: Vectors and Data Frames</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-05_Functions_Introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-05: Functions Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-06_Source_and_Execute.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-06: Source and Execute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-07_Outputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-07: Outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-08_Conditional_Operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-08: Conditional Operations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-09_If_Else_Statements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-09: If-Else Statements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-10_For_Loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-10: For Loops</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-11_For_Loops_and_State_Varibles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-11: For Loops and State Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-12_MultipleConditions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-12: Multiple Conditions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-13_User_Created_Functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-13: User Created Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-14_Functions2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-14: Functions 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/1-15_Nested_Loops_and _Matrices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-15: Nested loops and Matrices</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><b>Part 2: Data Programming</b></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-01_GGPlot_Intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-01: GGPlot Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-02_DataFrame_Modifications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-02: DataFrame Modifications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-03_DataTypesAndDateFrames.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-03: Data Types and Data Frames</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-04_WhichStatements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-04: Which Statements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-05_WhichAndSubstrings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-05: Which and Substrings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-06_RegularExpressions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-06: Regular Expressions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-07_Datetime_Objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-07: Datetime objects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-08_Matrices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-08: Matrices</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-09_Binding_Sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-09: Binding and Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-10_Stacking_Mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-10: Stacking and Mapping</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-11_Statistical_Tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-11: Statistical Tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-12_Objects_Attributes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-12: Objects and Attributes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-13_Lists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-13: Lists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-14_Breakpoints.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2-14: Breakpoints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/2-15_Debug_External_Scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-15: Debugging External Scripts</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title"><b>Content</b></h2>
+   
+  <ul>
+  <li><a href="#to-do" id="toc-to-do" class="nav-link active" data-scroll-target="#to-do"><span class="header-section-number">0.1</span> To-do</a></li>
+  <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose"><span class="header-section-number">1</span> Purpose</a></li>
+  <li><a href="#material" id="toc-material" class="nav-link" data-scroll-target="#material"><span class="header-section-number">2</span> Material</a></li>
+  <li><a href="#debugging-your-code" id="toc-debugging-your-code" class="nav-link" data-scroll-target="#debugging-your-code"><span class="header-section-number">3</span> Debugging your code</a>
+  <ul class="collapse">
+  <li><a href="#issues-with-breakpoints-in-positron" id="toc-issues-with-breakpoints-in-positron" class="nav-link" data-scroll-target="#issues-with-breakpoints-in-positron"><span class="header-section-number">3.1</span> Issues with breakpoints in Positron</a></li>
+  </ul></li>
+  <li><a href="#setting-up-a-breakpoint" id="toc-setting-up-a-breakpoint" class="nav-link" data-scroll-target="#setting-up-a-breakpoint"><span class="header-section-number">4</span> Setting up a breakpoint</a>
+  <ul class="collapse">
+  <li><a href="#debug-mode" id="toc-debug-mode" class="nav-link" data-scroll-target="#debug-mode"><span class="header-section-number">4.1</span> Debug Mode</a></li>
+  </ul></li>
+  <li><a href="#using-breakpoints" id="toc-using-breakpoints" class="nav-link" data-scroll-target="#using-breakpoints"><span class="header-section-number">5</span> Using breakpoints</a>
+  <ul class="collapse">
+  <li><a href="#entering-console-commands" id="toc-entering-console-commands" class="nav-link" data-scroll-target="#entering-console-commands"><span class="header-section-number">5.1</span> Entering Console commands</a></li>
+  </ul></li>
+  <li><a href="#moving-through-code-in-debug-browse-mode" id="toc-moving-through-code-in-debug-browse-mode" class="nav-link" data-scroll-target="#moving-through-code-in-debug-browse-mode"><span class="header-section-number">6</span> Moving through code in debug (browse) mode</a>
+  <ul class="collapse">
+  <li><a href="#do-not-use-source-in-debug-mode" id="toc-do-not-use-source-in-debug-mode" class="nav-link" data-scroll-target="#do-not-use-source-in-debug-mode"><span class="header-section-number">6.1</span> Do not use Source in Debug Mode</a></li>
+  <li><a href="#disconnect" id="toc-disconnect" class="nav-link" data-scroll-target="#disconnect"><span class="header-section-number">6.2</span> Disconnect</a></li>
+  <li><a href="#continue-to-next-breakpoint" id="toc-continue-to-next-breakpoint" class="nav-link" data-scroll-target="#continue-to-next-breakpoint"><span class="header-section-number">6.3</span> Continue to next Breakpoint</a></li>
+  <li><a href="#continue-to-end-of-script" id="toc-continue-to-end-of-script" class="nav-link" data-scroll-target="#continue-to-end-of-script"><span class="header-section-number">6.4</span> Continue to end of script</a></li>
+  <li><a href="#breakpoint-inside-for-loop" id="toc-breakpoint-inside-for-loop" class="nav-link" data-scroll-target="#breakpoint-inside-for-loop"><span class="header-section-number">6.5</span> breakpoint inside <strong><em>for</em></strong> loop</a></li>
+  <li><a href="#moving-out-of-a-for-loop" id="toc-moving-out-of-a-for-loop" class="nav-link" data-scroll-target="#moving-out-of-a-for-loop"><span class="header-section-number">6.6</span> Moving out of a for loop</a></li>
+  <li><a href="#step-over-next" id="toc-step-over-next" class="nav-link" data-scroll-target="#step-over-next"><span class="header-section-number">6.7</span> Step Over (Next)</a></li>
+  <li><a href="#multiple-commands-on-one-line" id="toc-multiple-commands-on-one-line" class="nav-link" data-scroll-target="#multiple-commands-on-one-line"><span class="header-section-number">6.8</span> Multiple Commands on one line</a></li>
+  </ul></li>
+  <li><a href="#debugging-inside-a-for-loop" id="toc-debugging-inside-a-for-loop" class="nav-link" data-scroll-target="#debugging-inside-a-for-loop"><span class="header-section-number">7</span> Debugging inside a <strong><em>for</em></strong> loop</a>
+  <ul class="collapse">
+  <li><a href="#execute-for-loop-initialization" id="toc-execute-for-loop-initialization" class="nav-link" data-scroll-target="#execute-for-loop-initialization"><span class="header-section-number">7.1</span> &nbsp;Execute for loop initialization</a></li>
+  <li><a href="#step-out-of-the-for-loop" id="toc-step-out-of-the-for-loop" class="nav-link" data-scroll-target="#step-out-of-the-for-loop"><span class="header-section-number">7.2</span> Step Out of the for loop&nbsp;</a></li>
+  <li><a href="#conditional-breakpoints" id="toc-conditional-breakpoints" class="nav-link" data-scroll-target="#conditional-breakpoints"><span class="header-section-number">7.3</span> Conditional breakpoints</a></li>
+  </ul></li>
+  <li><a href="#if-else-statements" id="toc-if-else-statements" class="nav-link" data-scroll-target="#if-else-statements"><span class="header-section-number">8</span> If-else statements</a>
+  <ul class="collapse">
+  <li><a href="#quirks-with-debugging-if-else-structures" id="toc-quirks-with-debugging-if-else-structures" class="nav-link" data-scroll-target="#quirks-with-debugging-if-else-structures"><span class="header-section-number">8.1</span> Quirks with debugging if-else structures</a></li>
+  </ul></li>
+  <li><a href="#debugging-within-functions-step-into" id="toc-debugging-within-functions-step-into" class="nav-link" data-scroll-target="#debugging-within-functions-step-into"><span class="header-section-number">9</span> Debugging within functions (Step Into)</a>
+  <ul class="collapse">
+  <li><a href="#executing-command-within-the-function" id="toc-executing-command-within-the-function" class="nav-link" data-scroll-target="#executing-command-within-the-function"><span class="header-section-number">9.1</span> Executing command within the function</a></li>
+  </ul></li>
+  <li><a href="#application" id="toc-application" class="nav-link" data-scroll-target="#application"><span class="header-section-number">10</span> Application</a>
+  <ul class="collapse">
+  <li><a href="#questions-to-answer" id="toc-questions-to-answer" class="nav-link" data-scroll-target="#questions-to-answer"><span class="header-section-number">10.1</span> Questions to answer</a></li>
+  </ul></li>
+  <li><a href="#extension-clicking-source-in-debug-mode" id="toc-extension-clicking-source-in-debug-mode" class="nav-link" data-scroll-target="#extension-clicking-source-in-debug-mode"><span class="header-section-number">11</span> Extension: Clicking Source in debug mode</a></li>
+  <li><a href="#extension-modifying-breakpoints-in-debug-mode" id="toc-extension-modifying-breakpoints-in-debug-mode" class="nav-link" data-scroll-target="#extension-modifying-breakpoints-in-debug-mode"><span class="header-section-number">12</span> Extension: Modifying breakpoints in debug mode</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">2-14: Breakpoints</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="to-do" class="level3" data-number="0.1">
+<h3 data-number="0.1" class="anchored" data-anchor-id="to-do"><span class="header-section-number">0.1</span> To-do</h3>
+<ul>
+<li>App: Use Console to investigate a problem after stopping at bp</li>
+<li></li>
+</ul>
+</section>
+<section id="purpose" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="purpose"><span class="header-section-number">1</span> Purpose</h2>
+<ul>
+<li><p>set up breakpoints</p></li>
+<li><p>pausing execution of script for debugging</p></li>
+<li><p>use breakpoints inside for loops</p></li>
+<li><p>set up a conditional breakpoint</p></li>
+</ul>
+</section>
+<section id="material" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="material"><span class="header-section-number">2</span> Material</h2>
+<p>The <a href="../scripts/2-14_Breakpoints.R">script for the lesson is here</a></p>
+<p>A <a href="../scripts/2-14_ConvertTime.r">second script that contains a function to debug</a></p>
+<p>The <a href="../data/Lansing2016Noaa-3.csv">data used for the lesson</a> is here</p>
+</section>
+<section id="debugging-your-code" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="debugging-your-code"><span class="header-section-number">3</span> Debugging your code</h2>
+<p>One of the most powerful debugging tools in any programming language, and a staple of most professional programmers, is the breakpoint.&nbsp; Breakpoints allow you to pause the execution of your script at a specific line or command.&nbsp; While paused, you can look at <strong><em>Variables</em></strong> as they are at that moment in the script’s execution, enter commands in the <strong><em>Console</em></strong>, and step through your script’s execution.</p>
+<p>&nbsp;</p>
+<p>Breakpoints and stepping are complementary debugging tools. Breakpoints determine where your script pauses, while stepping allows you to execute commands one at a time after the script has paused. Together, they allow you to examine how your script executes and how variables change as commands are executed.</p>
+<p>&nbsp;</p>
+<p>The implementation of breakpoints in R was historically far less robust than most programming languages. However, in February 2026, Positron added breakpoints – marking the first time an R development environment effectively implemented breakpoints (RStudio has breakpoints, but they were not well implemented).</p>
+<section id="issues-with-breakpoints-in-positron" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="issues-with-breakpoints-in-positron"><span class="header-section-number">3.1</span> Issues with breakpoints in Positron</h3>
+<p>Breakpoints were first introduced to Positron in February 2026 and, while they work, there are still some obvious bugs and quirks. Positron knows about the issues but has not given a timeline for when they will be fixed. Until then, I will mention the bugs, how things should work, and how they currently work.</p>
+<p>&nbsp;</p>
+<p>Here are the bugs (and a bit of self-promotion, too):</p>
+<ul>
+<li><p><a href="https://github.com/posit-dev/positron/issues/15532" class="uri">https://github.com/posit-dev/positron/issues/15532</a></p></li>
+<li><p><a href="https://github.com/posit-dev/positron/issues/15533" class="uri">https://github.com/posit-dev/positron/issues/15533</a></p></li>
+</ul>
+</section>
+</section>
+<section id="setting-up-a-breakpoint" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="setting-up-a-breakpoint"><span class="header-section-number">4</span> Setting up a breakpoint</h2>
+<p>A breakpoint is like a pause button in the execution your script.&nbsp; In Positron, you set a breakpoint by clicking to the left of the line number – this space is called the <span class="hl">gutter area</span>.&nbsp; A gray-outlined dot is initially put in the gutter area (line 4) – indicating that this is an unverified breakpoint. Once the script is sourced and the code in the line is verified, the dot becomes red (line 8). <span class="note">Note: Clicking on the breakpoint dot removes the breakpoint.</span></p>
+<div id="fig-set_breakpoint" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-set_breakpoint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R_2-13_SetBreakpoint.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-set_breakpoint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Breakpoint (red dot) set on line 8
+</figcaption>
+</figure>
+</div>
+<p>When you <strong><em>Source</em></strong> your code, the script will execute up to, <span class="hl">but not including</span>, the line with the breakpoint.&nbsp; Your script is now paused at the line with a breakpoint, and you are in <span class="hl">debug mode</span>, which R calls <strong><em>Browse</em></strong> mode (<a href="#fig-source_with_bp" class="quarto-xref">Figure&nbsp;2</a>).</p>
+<p>&nbsp;</p>
+<p><span class="note">Note: A breakpoint only works when you <strong><em>Source</em></strong> your script.&nbsp; It will not work if you use <strong><em>Control-Enter</em></strong> to execute individual lines of code.</span></p>
+<section id="debug-mode" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="debug-mode"><span class="header-section-number">4.1</span> Debug Mode</h3>
+<p>There are 4 things in Positron that indicate you are in debug mode:</p>
+<ol type="1">
+<li><p>A hollow arrow appears at the code line the script is paused at. The arrow shows you the code that will be executed next.</p></li>
+<li><p>Floating debug controls appear in file tab area</p></li>
+<li><p>The <strong><em>Console</em></strong> indicates it is in browse mode with <code>Browse[1]&gt;</code></p></li>
+<li><p>The <strong><em>Run and Debug</em></strong> tab appears on the left side</p>
+<ul>
+<li>this tab has more advanced debugging tools that we will not get into in this lesson</li>
+</ul></li>
+</ol>
+<p>&nbsp;</p>
+<div id="fig-source_with_bp" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-source_with_bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13_SourceBP.png" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-source_with_bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Sourcing a script with a breakpoint puts it into debug mode
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="using-breakpoints" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="using-breakpoints"><span class="header-section-number">5</span> Using breakpoints</h2>
+<p><span class="note">In the lesson script:</span></p>
+<ul>
+<li><span class="note">Place a breakpoint at line 8 in the lesson’s script and click <strong>Source</strong></span></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">8</span> diffTemp <span class="ot">=</span> highTemps <span class="sc">-</span> lowTemps;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#fig-source_with_bp" class="quarto-xref">Figure&nbsp;2</a>, the script is currently paused at line 8, this means all commands in lines 1-7 have been executed.&nbsp; In <strong><em>Variables</em></strong> you can see <strong><em>weatherData</em></strong>, <strong><em>highTemps</em></strong>, and <strong><em>lowTemps,</em></strong> which were added between lines 1-7.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-tab="Variables"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>weatherData   [<span class="dv">366</span> rows x <span class="dv">24</span> columns] <span class="sc">&lt;</span>data.frame<span class="sc">&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>highTemps     <span class="dv">29</span> <span class="dv">35</span> <span class="dv">33</span> <span class="dv">27</span> <span class="dv">29</span>...   int [<span class="dv">366</span>]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>lowTemps      <span class="dv">24</span> <span class="dv">28</span> <span class="dv">25</span> <span class="dv">7</span> <span class="dv">8</span> <span class="dv">20</span>...  int [<span class="dv">366</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="entering-console-commands" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="entering-console-commands"><span class="header-section-number">5.1</span> Entering Console commands</h3>
+<p>When in debug mode, you can enter commands in the <strong><em>Console</em></strong>.&nbsp; With these commands you can do things like view values in or execute functions on a vector:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-tab="Console"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span> highTemps[<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>[<span class="dv">1</span>] <span class="dv">29</span> <span class="dv">35</span> <span class="dv">33</span> <span class="dv">27</span> <span class="dv">29</span> <span class="dv">36</span> <span class="dv">42</span> <span class="dv">39</span> <span class="dv">42</span> <span class="dv">38</span> <span class="dv">16</span> <span class="dv">23</span> <span class="dv">18</span> <span class="dv">34</span> <span class="dv">42</span> <span class="dv">33</span> <span class="dv">26</span> <span class="dv">15</span> <span class="dv">21</span> <span class="dv">22</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span> <span class="fu">max</span>(highTemps)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>[<span class="dv">1</span>] <span class="dv">94</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or, you can create a new variable that gets added to <strong><em>Variables</em></strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-tab="Console"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span> highTemp_C <span class="ot">=</span> (<span class="dv">5</span><span class="sc">/</span><span class="dv">9</span>)<span class="sc">*</span>(highTemps<span class="dv">-32</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-tab="Variables"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>highTemp_C     <span class="sc">-</span><span class="fl">1.667</span> <span class="fl">1.667</span> <span class="fl">0.556</span> <span class="sc">-</span><span class="dv">2</span>.<span class="dv">778</span>...  dbl [<span class="dv">366</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or you can modify an existing variable (this is used a lot to test different coding scenarios):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-tab="Console"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span> lowTemps <span class="ot">=</span> lowTemps <span class="sc">-</span> <span class="dv">10</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span> lowTemps</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  [<span class="dv">1</span>]  <span class="dv">14</span>  <span class="dv">18</span>  <span class="dv">15</span>  <span class="sc">-</span><span class="dv">3</span>  <span class="sc">-</span><span class="dv">2</span>  <span class="dv">10</span>  <span class="dv">18</span>  <span class="dv">20</span>  <span class="dv">28</span>  ... </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a> [<span class="dv">36</span>]   <span class="dv">8</span>  <span class="dv">10</span>  <span class="dv">22</span>  <span class="dv">19</span>  <span class="dv">12</span>   <span class="dv">1</span>   <span class="dv">0</span>  <span class="sc">-</span><span class="dv">4</span>  <span class="sc">-</span><span class="dv">8</span>  ...</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>[<span class="dv">351</span>]  <span class="sc">-</span><span class="dv">3</span>   <span class="dv">6</span>  <span class="sc">-</span><span class="dv">2</span>  <span class="sc">-</span><span class="dv">2</span>  <span class="sc">-</span><span class="dv">1</span>  <span class="dv">10</span>  <span class="dv">19</span>  <span class="dv">17</span>  <span class="dv">24</span>  ...</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="moving-through-code-in-debug-browse-mode" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="moving-through-code-in-debug-browse-mode"><span class="header-section-number">6</span> Moving through code in debug (browse) mode</h2>
+<p>When your script arrives at a breakpoint (<a href="#fig-source_with_bp" class="quarto-xref">Figure&nbsp;2</a>), a floating control bar with six buttons appears.</p>
+<p>&nbsp;</p>
+<p>In order, the control buttons are:</p>
+<p>1) <strong><em>Continue</em></strong>: unpauses the execution of the script (like hitting the Play button when a video is paused)</p>
+<p>2) <strong><em>Step Over</em></strong>: executes the command at the arrow (often called <strong><em>Next</em></strong>)</p>
+<p>3) <strong><em>Step Into</em></strong>: moves into a function</p>
+<ul>
+<li>if the command has no function, <strong><em>Step Into</em></strong> acts like <strong><em>Step Over</em></strong></li>
+</ul>
+<p>4) <strong><em>Step Out</em></strong>: completes a <strong><em>for</em></strong> loop or function and pauses the script at the next line</p>
+<ul>
+<li>if not in a <strong><em>for</em></strong> loop or function, <strong><em>Step Out</em></strong> acts like <strong><em>Continue</em></strong></li>
+<li><span class="hl">BUG</span>: if the breakpoint is in a <strong><em>for</em></strong> loop or function, <strong><em>Step Out</em></strong> <span class="hl">will exit but not pause</span> at the next line
+<ul>
+<li>this is a pretty nasty bug because it creates very confusing scenarios!</li>
+</ul></li>
+</ul>
+<p>5) <strong><em>Restart</em></strong>: Ends debug mode and restarts R (this clears <strong><em>Variables</em></strong>)</p>
+<ul>
+<li><span class="hl">BUG</span>: broken – use Restart in <strong><em>Console</em></strong> (<a href="#fig-five_bp_controls" class="quarto-xref">Figure&nbsp;3</a>), which performs the same function</li>
+</ul>
+<p>6) <strong><em>Disconnect</em></strong>: Ends debug mode but does not restart R</p>
+<ul>
+<li><strong><em>Variables</em></strong> will be untouched – including variables you added or modified using the <strong><em>Console</em></strong></li>
+</ul>
+<div id="fig-five_bp_controls" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-five_bp_controls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-BPControls.png" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-five_bp_controls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The six breakpoint controls in debug mode
+</figcaption>
+</figure>
+</div>
+<section id="do-not-use-source-in-debug-mode" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="do-not-use-source-in-debug-mode"><span class="header-section-number">6.1</span> Do not use Source in Debug Mode</h3>
+<p>When in debug mode <span class="hl">you should only use the six buttons to control the flow of your script</span>.&nbsp; Clicking <strong><em>Source</em></strong> while in debug mode will put you into multiple debug modes at once. This is not something you want to do at this point. <a href="#extension-clicking-source-in-debug-mode">Extension: Clicking Source in debug mode</a>.</p>
+</section>
+<section id="disconnect" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="disconnect"><span class="header-section-number">6.2</span> Disconnect</h3>
+<p>Clicking <strong><em>Disconnect</em></strong> will take R out of debug mode and end the execution of the script.&nbsp; In other words, no more commands in the script will be executed and all the components of debug mode (<a href="#fig-source_with_bp" class="quarto-xref">Figure&nbsp;2</a>) will go away.</p>
+<p>&nbsp;</p>
+<p>When you click <strong><em>Disconnect</em></strong>, <strong><em>Q</em></strong> is put in the <strong><em>Console</em></strong>. <strong>Q</strong> is the command to quit debug mode. You could directly type <strong><em>Q</em></strong> instead of clicking <strong><em>Disconnect</em></strong>.</p>
+<div id="fig-bp_stop" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bp_stop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-Stop.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bp_stop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Stopping debug mode
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="continue-to-next-breakpoint" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="continue-to-next-breakpoint"><span class="header-section-number">6.3</span> Continue to next Breakpoint</h3>
+<p><span class="note">In the lesson script:</span></p>
+<ul>
+<li><span class="note">Add a second breakpoint on line 17 (now there are breakpoints on lines 8 and 17) and click <strong>Source</strong></span></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dv">17</span> sunsetTimes_12Hour <span class="ot">=</span> <span class="fu">c</span>();</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The script will pause at the first breakpoint (line 8).&nbsp; If you click <strong><em>Continue</em></strong>, the script will unpause and continue executing the script until the next breakpoint is reached on line 17 and pause there.&nbsp; Between the first and second pause, lines 8-16 are executed and the results of these commands are in <strong><em>Variables</em></strong>.</p>
+<p>&nbsp;</p>
+<p>In <strong><em>Console</em></strong>, the <strong><em>Continue</em></strong> command is <strong><em>c</em></strong>.</p>
+<div id="fig-bp_continue" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bp_continue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-Continue.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bp_continue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Continue takes the script to the next breakpoint (if there is another one)
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="continue-to-end-of-script" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="continue-to-end-of-script"><span class="header-section-number">6.4</span> Continue to end of script</h3>
+<p>After line 17 there are no more breakpoints, so if you click <strong><em>Continue</em></strong> again, the rest of the script will be executed and you will be taken out of debug (Browse) mode.</p>
+<div id="fig-continue_to_end" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-continue_to_end-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-ContinueToEnd.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-continue_to_end-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Clicking Continue when there are no more breakpoint executes the rest of the script and takes you out of debug mode
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="breakpoint-inside-for-loop" class="level3" data-number="6.5">
+<h3 data-number="6.5" class="anchored" data-anchor-id="breakpoint-inside-for-loop"><span class="header-section-number">6.5</span> breakpoint inside <strong><em>for</em></strong> loop</h3>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><p><span class="note">Remove the breakpoints at lines 8 and 17</span></p>
+<ul>
+<li>either click on breakpoints to remove or click <strong><em>Run</em></strong> -&gt; <strong><em>Remove All Breakpoints</em></strong></li>
+</ul></li>
+<li><p><span class="note">Add a breakpoint at line 24 (inside the <strong><em>for</em></strong> loop)and click <strong><em>Source</em></strong></span></p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dv">24</span> sunsetTimes_12Hour[i] <span class="ot">=</span> <span class="fu">convertTime</span>(sunsetTimes[i]);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you put a breakpoint inside a <strong><em>for</em></strong> loop then <strong><em>Continue</em></strong> will stop at the breakpoint <span class="hl">every cycle of the <strong>for</strong> loop</span><em>.</em>&nbsp;In <a href="#fig-continue_for_loop" class="quarto-xref">Figure&nbsp;7</a>, I clicked <strong><em>Continue</em></strong> 20 times and the <strong><em>for</em></strong> loop has cycled 20 times (and <strong><em>i = 21</em></strong>)</p>
+<div id="fig-continue_for_loop" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-continue_for_loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-ContinueInFor.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-continue_for_loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Continue clicked 20 times (note: i=21) with a breakpoint inside the for loop
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="moving-out-of-a-for-loop" class="level3" data-number="6.6">
+<h3 data-number="6.6" class="anchored" data-anchor-id="moving-out-of-a-for-loop"><span class="header-section-number">6.6</span> Moving out of a for loop</h3>
+<p>If you are in a <strong><em>for</em></strong> loop with thousands of cycles then you do not want to keep clicking <strong><em>Continue</em></strong> until you are out of the <strong><em>for</em></strong> loop.</p>
+<p>&nbsp;</p>
+<p>There are three options depending on whether you want to finish executing the <strong><em>for</em></strong> loop or stop debugging altogether:</p>
+<ol type="1">
+<li><p>Click <strong><em>Step Out</em></strong> – this <span class="hl">should</span> complete the <strong><em>for</em></strong> loop and pause execution at the next command after the <strong><em>for</em></strong> loop (line 29)</p>
+<ul>
+<li><p><span class="hl">BUG</span>: When execution pauses at a breakpoint inside a <strong><em>for</em></strong> loop, <strong><em>Step Out</em></strong> behaves like <strong><em>Continue</em></strong>. Instead of pausing at the first command after the <strong><em>for</em></strong> loop, execution continues until the next breakpoint or the end of the script.</p></li>
+<li><p><span class="hl">Workaround:</span> Add a breakpoint immediately after the <strong><em>for</em></strong> loop to ensure that execution pauses after the <strong><em>for</em></strong> loop finishes.</p></li>
+</ul></li>
+<li><p>Click <strong><em>Disconnect</em></strong> – this will end debug mode and stop the script but leave everything in <strong><em>Variables</em></strong></p></li>
+<li><p>Click <strong><em>Restart</em></strong> in <strong><em>Console</em></strong> tab (<a href="#fig-restartR" class="quarto-xref">Figure&nbsp;8</a>) – this will end debug mode, restart the R session, and clean out <strong><em>Variables</em></strong></p></li>
+</ol>
+<div id="fig-restartR" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-restartR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R_2-14_RestartInConsole.png" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-restartR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Restart button in Console tab
+</figcaption>
+</figure>
+</div>
+<section id="restart-control-bug" class="level4" data-number="6.6.1">
+<h4 data-number="6.6.1" class="anchored" data-anchor-id="restart-control-bug"><span class="header-section-number">6.6.1</span> Restart control bug</h4>
+<p>The <strong><em>Restart</em></strong> button in the debug controls will also restart the R session and clean out <strong><em>Variables</em></strong>, but breakpoints will not work after this (<a href="https://github.com/posit-dev/positron/issues/15533">this is a bug in Positron</a>). If you click <strong><em>Restart</em></strong> in the debug controls, then you will either need to restart Positron or click <strong><em>Restart</em></strong> in the <strong><em>Console</em></strong>.</p>
+</section>
+</section>
+<section id="step-over-next" class="level3" data-number="6.7">
+<h3 data-number="6.7" class="anchored" data-anchor-id="step-over-next"><span class="header-section-number">6.7</span> Step Over (Next)</h3>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><p><span class="note">Remove breakpoint on line 24</span> (or click <strong><em>Run</em></strong> -&gt; <strong><em>Remove All Breakpoints</em></strong>)</p></li>
+<li><p><span class="note">Add a breakpoint on line 14 and click <strong><em>Source</em></strong></span></p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dv">14</span> sunsetTimes <span class="ot">=</span> weatherData<span class="sc">$</span>sunset;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If we <strong><em>Source</em></strong> the script, the code up until line 13 will execute and line 14 will have an arrow in the gutter.</p>
+<p>&nbsp;</p>
+<p>We can now execute one command at a time using <strong><em>Step Over</em></strong>.</p>
+<p>&nbsp;</p>
+<p>Clicking <strong><em>Step Over</em></strong> executes the command on line 14 and moves the arrow to the next command on line 15. <span class="note">Note: In Console, the command for Step Over is <strong><em>n</em></strong></span>.</p>
+<p>&nbsp;</p>
+<p>So, <strong><em>sunsetTimes</em></strong> is created and put in <strong><em>Variables</em></strong> and line 15, which creates <strong><em>sunriseTimes</em></strong>, is highlighted with the arrow:</p>
+<div id="fig-bp_next" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bp_next-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-Next.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bp_next-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Clicking Step Over executes the command at the arrow and moves the arrow to the next command
+</figcaption>
+</figure>
+</div>
+<section id="step-over-and-next" class="level4" data-number="6.7.1">
+<h4 data-number="6.7.1" class="anchored" data-anchor-id="step-over-and-next"><span class="header-section-number">6.7.1</span> Step Over and Next</h4>
+<p>Many debuggers choose to call the <strong><em>Step Over</em></strong> control <strong><em>Next</em></strong>. <strong><em>Step Over</em></strong> and <strong><em>Next</em></strong> both functionally do the same thing but they take a different perspective.</p>
+<p>&nbsp;</p>
+<p>Both tell the debugger to run the next command fully. But <strong><em>Step Over</em></strong> is explicitly saying to run all functions within the command (i.e., <strong><em>Step Over</em></strong> the functions), which could be thought of as subcommands. This is to contrast with <strong><em>Step Into</em></strong>, which explicitly tells the debugger to go inside the functions (i.e., <strong><em>Step Into</em></strong> the function). I personally feel like the term <strong><em>Next</em></strong> is more intuitive.</p>
+</section>
+</section>
+<section id="multiple-commands-on-one-line" class="level3" data-number="6.8">
+<h3 data-number="6.8" class="anchored" data-anchor-id="multiple-commands-on-one-line"><span class="header-section-number">6.8</span> Multiple Commands on one line</h3>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><span class="note">With breakpoint on line 14, click <strong><em>Next</em></strong> until you get to line 20</span></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dv">20</span> testCommand1<span class="ot">=</span><span class="dv">1</span>; testCommand2<span class="ot">=</span><span class="dv">2</span>; testCommand3<span class="ot">=</span><span class="dv">3</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong><em>Step Over</em></strong> does not execute lines, <strong>Step Over</strong> <span class="hl">executes commands</span>.&nbsp; Lines 14, 15, 17 and 18 have one command each but line 20 has three commands. If there are multiple commands on one line then <strong><em>Step Over</em></strong> will execute them one at a time and the debugger will highlight the current command.</p>
+<p>&nbsp;</p>
+<p>The first time I click <strong><em>Step Over</em></strong> when line 20 is highlighted, <code>testCommand1=1</code> gets executed and <code>testCommand2=2</code> becomes highlighted within the highlighted line, indicating its the next command to execute:</p>
+<div id="fig-multiple_command_line" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-multiple_command_line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-NextCommand.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-multiple_command_line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Only the current command is highlighted – clicking Step Over moves through the commands on the line.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="debugging-inside-a-for-loop" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="debugging-inside-a-for-loop"><span class="header-section-number">7</span> Debugging inside a <strong><em>for</em></strong> loop</h2>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><span class="note">Click <strong>Step Over</strong> until you get to line 22</span></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dv">22</span> <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(sunsetTimes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When the arrow gets to a <strong><em>for</em></strong> loop, Positron will highlight the whole <strong><em>for</em></strong> loop:</p>
+<div id="fig-whole_for_loop" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-whole_for_loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13_For.png" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-whole_for_loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Highlighting the whole for loop in debug mode
+</figcaption>
+</figure>
+</div>
+<section id="execute-for-loop-initialization" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="execute-for-loop-initialization"><span class="header-section-number">7.1</span> &nbsp;Execute for loop initialization</h3>
+<p>Clicking <strong><em>Step Over</em></strong> again executes the initialization command for the <strong><em>for</em></strong> loop:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(sunsetTimes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In this initialization command:</p>
+<ul>
+<li><p>a sequence is created from 1 to the length of <strong><em>sunsetTimes</em></strong></p></li>
+<li><p>the <strong><em>for</em></strong> loop will execute the same number of cycle as values in the sequence setting <strong><em>i</em></strong> to the values in the sequence</p></li>
+<li><p>the cycles end when <strong><em>i</em></strong> reaches the last value, which is the length of <strong><em>sunsetTime</em></strong></p></li>
+</ul>
+<p>&nbsp;</p>
+<p>The initialization command of a <strong><em>for</em></strong> loop executes once whereas everything inside the <strong><em>for</em></strong> loop executes <span class="hl">once per cycle</span> of the <strong><em>for</em></strong> loop.</p>
+<p>&nbsp;</p>
+<p>After the initialization command is executed, <strong><em>Step Over</em></strong> will move to the commands inside the <strong><em>for</em></strong> loop codeblock:</p>
+<div id="fig-arrow_within_for_loop" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-arrow_within_for_loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-ForPostInit.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arrow_within_for_loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: After executing the initialization command, the arrow moves inside the for loop
+</figcaption>
+</figure>
+</div>
+<p>If you keep clicking <strong><em>Step Over</em></strong> then debug mode will go through each command in the <strong><em>for</em></strong> loop for each cycle of the <strong><em>for</em></strong> loop (that could take a lot of time!). If you click <strong><em>Continue</em></strong>, debug mode will go to the next breakpoint or the end of script if there are no more breakpoints.</p>
+</section>
+<section id="step-out-of-the-for-loop" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="step-out-of-the-for-loop"><span class="header-section-number">7.2</span> Step Out of the for loop&nbsp;</h3>
+<p>If you are inside a <strong><em>for</em></strong> loop and want to finish executing the remaining cycles, click <strong><em>Step Out</em></strong>. This executes the rest of the loop and pauses at the next command (in this case, the <strong><em>if-else</em></strong> structure).</p>
+<p>&nbsp;</p>
+<p>Unlike our earlier example, <strong><em>Step Out</em></strong> works correctly here because we entered the loop using <strong><em>Step Over</em></strong> rather than stopping at a breakpoint inside the loop.</p>
+<div id="fig-step_out" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-step_out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-StepOut.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-step_out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Clicking Step Out will execute the rest of the for loop and move control to the next command
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="conditional-breakpoints" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="conditional-breakpoints"><span class="header-section-number">7.3</span> Conditional breakpoints</h3>
+<p>Debugging a <strong><em>for</em></strong> loop can be quite tricky if it is cycling thousands (or millions) of times. You likely do not want to pause the execution of your code every time the <strong><em>for</em></strong> loop cycle. Instead, you want to pause execution when an event occurs. To do this, we add a condition to the breakpoint. Conditional breakpoints only activate in debug mode when the condition is met – this is one of the most powerful debugging tools in programming.</p>
+<section id="pause-for-loop-at-a-specific-cycle" class="level4" data-number="7.3.1">
+<h4 data-number="7.3.1" class="anchored" data-anchor-id="pause-for-loop-at-a-specific-cycle"><span class="header-section-number">7.3.1</span> Pause for loop at a specific cycle</h4>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><p><span class="note">Click <strong>Disconnect</strong></span></p></li>
+<li><p><span class="note">Remove all previous breakpoints</span> (click <strong><em>Run</em></strong> -&gt; <strong><em>Remove All Breakpoints…</em></strong>)</p></li>
+<li><p><span class="note">Right-click in the gutter area on line 25</span> (<a href="#fig-conditional_br" class="quarto-xref">Figure&nbsp;16</a>)</p></li>
+<li><p><span class="note">Choose <strong><em>Add Conditional Breakpoint…</em></strong></span></p></li>
+<li><p><span class="note">Choose <strong><em>Expression</em></strong> (default choice) and put in <strong>i==200</strong></span></p></li>
+<li><p><span class="note">Click <strong><em>enter</em></strong></span></p></li>
+<li><p><span class="note">Click <strong><em>Source</em></strong></span></p></li>
+</ul>
+<div id="fig-cond-bp" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cond-bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R_2-13_AddConditionalBP.png" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cond-bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: Adding a conditinal breakpoint inside a for loop
+</figcaption>
+</figure>
+</div>
+<p>With the conditional breakpoint on line 25, the script will evaluate the condition every cycle of the <strong><em>for</em></strong> loop and pause on the <strong>200<sup>th</sup></strong> cycle of the <strong><em>for</em></strong> loop, which is the first time the condition is TRUE:</p>
+<div id="fig-if_null_bp" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-if_null_bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-ConditionalBP.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-if_null_bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: Using a conditional breakpoint inside a for loop
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="expressions-are-conditional-statements" class="level4" data-number="7.3.2">
+<h4 data-number="7.3.2" class="anchored" data-anchor-id="expressions-are-conditional-statements"><span class="header-section-number">7.3.2</span> Expressions are conditional statements</h4>
+<p>The <strong><em>Expression</em></strong> for the breakpoint works just like a conditional statement in <strong><em>if()</em></strong> and uses the same logic.</p>
+<ul>
+<li><p><code>i&gt;200</code> # i greater than 200</p></li>
+<li><p><code>i&lt;=200</code> # i less than or equal to 200</p></li>
+<li><p><code>i==200 &amp; j==300</code> # i equal to 200 and j equal to 300 (assuming there is a <strong><em>j</em></strong>)</p></li>
+</ul>
+</section>
+<section id="pause-for-loop-based-on-variable" class="level4" data-number="7.3.3">
+<h4 data-number="7.3.3" class="anchored" data-anchor-id="pause-for-loop-based-on-variable"><span class="header-section-number">7.3.3</span> Pause for loop based on variable</h4>
+<p>This time we will pause the script inside the for loop when a variable meets a condition (<strong><em>sunsetTimes[i] == 2000</em></strong>)</p>
+<p>&nbsp;</p>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><p><span class="note">Click <strong>Disconnect</strong></span></p></li>
+<li><p><span class="note">Right-click in the gutter area on line 25</span></p></li>
+<li><p><span class="note">Choose <strong><em>Edit Breakpoint…</em></strong></span></p></li>
+<li><p><span class="note">Choose <strong><em>Expression</em></strong> and put in <strong><em>sunsetTimes[i] == 2000</em></strong></span></p></li>
+<li><p><span class="note">Click <strong><em>enter</em></strong></span></p></li>
+<li><p><span class="note">Click <strong><em>Source</em></strong></span></p></li>
+</ul>
+<p>&nbsp;</p>
+<p>The script will pause on the <strong>141<sup>st</sup></strong> cycle of the <strong><em>for</em></strong> loop, which represents the first day that sunset is at exactly 8:00pm (<strong>2000</strong> hours)</p>
+<div id="fig-conditional_br" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-conditional_br-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-ConditionalBP2.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-conditional_br-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16: Conditional breakpoint based on a variable used in the for loop
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+</section>
+<section id="if-else-statements" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="if-else-statements"><span class="header-section-number">8</span> If-else statements</h2>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><p><span class="note">Remove all previous breakpoints</span> (click <strong><em>Run</em></strong> -&gt; <strong><em>Remove All Breakpoints…</em></strong>)</p></li>
+<li><p><span class="note">Add a breakpoint on line 29</span></p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dv">29</span> <span class="cf">if</span>(testCommand3 <span class="sc">==</span> <span class="dv">1</span>) <span class="co"># FALSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Similar to the initialization of <strong><em>for</em></strong> loops, the conditional statement inside the parentheses of <strong><em>if-else</em></strong> statements is a command.&nbsp; The command outputs a Boolean (TRUE/FALSE) value that is used to determined if the codeblock gets executed.</p>
+<p>&nbsp;</p>
+<p>When you set a breakpoint at the <strong><em>if()</em></strong> line, the whole <strong><em>if-else</em></strong> is highlighted in Positron when the code is stopped at the line.&nbsp;</p>
+<div id="fig-if_else_debug" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-if_else_debug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13-If-Else.jpg" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-if_else_debug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17: Debug mode when the control is at the beginning of an if-else structure
+</figcaption>
+</figure>
+</div>
+<p>As you click <strong><em>Step Over</em></strong>, the control (arrow) will either:</p>
+<ul>
+<li><p>move to the next conditional statement (if the current conditional statement is <strong>FALSE</strong>)</p></li>
+<li><p>move inside the codeblock (if the current conditional statement is <strong>TRUE</strong>)</p></li>
+</ul>
+<p>&nbsp;</p>
+<p>The following lines are not executed in an <strong><em>if-else</em></strong> structure and will be skipped over in debug mode:</p>
+<ul>
+<li><p>codeblocks attached to <strong><em>FALSE</em></strong> conditional statements</p></li>
+<li><p><strong><em>else</em></strong> statements that were preceded by a <strong>TRUE</strong> conditional statement</p>
+<ul>
+<li>the codeblock attached to these <strong><em>else</em></strong> statements will also not be executed</li>
+</ul></li>
+</ul>
+<section id="quirks-with-debugging-if-else-structures" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="quirks-with-debugging-if-else-structures"><span class="header-section-number">8.1</span> Quirks with debugging if-else structures</h3>
+<p>If you put a breakpoint on an <strong><em>else if</em></strong> or <strong><em>else</em></strong> statement (lines 33, 37, 41, and 45 in <a href="#fig-if_else_debug" class="quarto-xref">Figure&nbsp;17</a>) , that breakpoint will either not work or move to the <strong><em>if</em></strong> line (line 29 in <a href="#fig-if_else_debug" class="quarto-xref">Figure&nbsp;17</a>). Breakpoints inside codeblocks attached to <strong><em>else if</em></strong> or <strong><em>else</em></strong> statements will work (assuming the codeblock gets executed).</p>
+<p>&nbsp;</p>
+<p>If you put a breakpoint on line 29 in <a href="#fig-if_else_debug" class="quarto-xref">Figure&nbsp;17</a> and click <strong><em>Source</em></strong>, <strong><em>Step Over</em></strong> will go from line 29 to 33 to 37 to 39. But only line 39 will get highlighted making it hard to see the interim steps. This seems like a bug.</p>
+</section>
+</section>
+<section id="debugging-within-functions-step-into" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="debugging-within-functions-step-into"><span class="header-section-number">9</span> Debugging within functions (Step Into)</h2>
+<p><span class="note">In lesson script:</span></p>
+<ul>
+<li><p><span class="note">Remove all previous breakpoints</span></p></li>
+<li><p><span class="note">Add a breakpoint on line 25</span></p></li>
+</ul>
+<p>&nbsp;</p>
+<p>Inside the <strong><em>for</em></strong> loop on lines 24 and 25, we call <strong><em>convertTime()</em></strong> twice.&nbsp; <strong><em>convertTime()</em></strong> is a function inside <strong><em>2-14_ConvertTime.r</em></strong>.&nbsp; If you click <strong><em>Step Over</em></strong> while on line 24, then the whole line is executed, along with the <strong><em>convertTime()</em></strong> function, and control will go to the next line.</p>
+<p>&nbsp;</p>
+<p>You can also debug inside the <strong><em>convertTime()</em></strong> function by clicking <strong><em>Step Into</em></strong> while on the lines 24 or 25 (the lines with the function) – this will move control to the function and the whole function will be highlighted:</p>
+<div id="fig-step_in" class="fs quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-step_in-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/R-2-13_StepIn.png" class="fs img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-step_in-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18: After clicking Step Into on line 24, control is moved to the function
+</figcaption>
+</figure>
+</div>
+<p><strong><em>Step Into</em></strong> works whether the function is inside the same script or in another script.&nbsp; It is a little more challenging if the function is loaded from a package – we will deal with this next lesson.</p>
+<section id="executing-command-within-the-function" class="level3" data-number="9.1">
+<h3 data-number="9.1" class="anchored" data-anchor-id="executing-command-within-the-function"><span class="header-section-number">9.1</span> Executing command within the function</h3>
+<p>Once inside the function you can use the debug buttons like before. <strong><em>Step Over</em></strong> will execute one command at a time inside the function.&nbsp; <strong><em>Step Out</em></strong> <span class="hl">should</span> complete the whole function and return to the next command in the main script.</p>
+<p><span class="hl">BUG</span>: <strong><em>Step Out</em></strong> will act like <strong><em>Continue</em></strong>, meaning it will run to the next breakpoint or the end of script, similar to a <strong><em>for</em></strong> loop</p>
+</section>
+</section>
+<section id="application" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="application"><span class="header-section-number">10</span> Application</h2>
+<p>Breakpoints are designed so that someone can locally debug their script. This means breakpoints are not shared so I cannot see the breakpoint you put in your script. So, everything in this application has to be answered in comments</p>
+<p>&nbsp;</p>
+<p>A) Answer the following questions:</p>
+<ol type="1">
+<li><p>Why might it be a bad idea to put breakpoint without a condition inside a <strong><em>for</em></strong> loop?</p></li>
+<li><p>What happens when you try to put a breakpoint on a line with only comments?&nbsp;(try it)</p></li>
+<li><p>What happens if you put a breakpoint at line 39 and click <strong><em>Source</em></strong>?&nbsp; How about line 35?&nbsp; Why is there a difference?</p></li>
+<li><p>What happens if you put a breakpoint in the middle of the <strong><em>ggplot()</em></strong> call?&nbsp;</p>
+<p>&nbsp;</p></li>
+</ol>
+<p>B) Set up a conditional breakpoint within the <strong><em>for</em></strong> loop that pauses the script every 30<sup>th</sup> cycle.</p>
+<ul>
+<li>A good way to to do this involves using <a href="1-14_Functions2.html#sec-mod">modulus division</a></li>
+</ul>
+<p>&nbsp;</p>
+<p>C) Set up a conditional breakpoint within a <strong><em>for</em></strong> loop to pause the code when <strong><em>windSpeed</em></strong> is between 35 and 40mph. Once execution pauses, use the <strong><em>Console</em></strong> to find:</p>
+<ol type="1">
+<li><p>The current value of the loop counter.</p></li>
+<li><p>The current value of <strong><em>windSpeed</em></strong>.</p></li>
+<li><p>The maximum value of <strong><em>windSpeed</em></strong> in the entire dataset.</p></li>
+<li><p>How many values of <strong><em>windSpeed</em></strong> are between 35 and 40 mph?</p></li>
+</ol>
+<p>Copy and paste the four Console commands and their results into a comment section in your script for the lesson.</p>
+<p>&nbsp;</p>
+<p>D) Where might you want to put a breakpoint if, when executing the lesson script, the time values are coming out like this: <code>12:8am</code>, <code>12:9am</code>, <code>12:10am</code>?</p>
+<p>&nbsp;</p>
+<p>Save the script as&nbsp;<strong><em>app2-14.r</em></strong> in your&nbsp;<strong><em>scripts</em></strong> folder and&nbsp; email your Project Folder to Charlie Belinsky at belinsky@msu.edu.</p>
+<p>&nbsp;</p>
+<p><a href="1-01-RStudioProjectsSetup.html#sec-zip-folder" target="_blank">Instructions for zipping the Project Folder are here.</a></p>
+<p>&nbsp;</p>
+<p>If you have any questions regarding this application, feel free to email them to Charlie Belinsky at belinsky@msu.edu.</p>
+<section id="questions-to-answer" class="level3" data-number="10.1">
+<h3 data-number="10.1" class="anchored" data-anchor-id="questions-to-answer"><span class="header-section-number">10.1</span> Questions to answer</h3>
+<p>Answer the following in comments inside your application script:</p>
+<ol type="1">
+<li><p>What was your level of comfort with the lesson/application?</p></li>
+<li><p>What areas of the lesson/application confused or still confuses you?</p></li>
+<li><p>What are some things you would like to know more about that is related to, but not covered in, this lesson?</p></li>
+</ol>
+</section>
+</section>
+<section id="extension-clicking-source-in-debug-mode" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="extension-clicking-source-in-debug-mode"><span class="header-section-number">11</span> Extension: Clicking Source in debug mode</h2>
+<p>Sourcing a script when it is in debug mode is never a good idea. When you click <strong><em>Source</em></strong> while in debug mode, you are creating a new instance of your script with all the breakpoints attached. What this effectively means is that you are running multiple debug modes for the same script. The only real solution now is to <strong><em>Disconnect</em></strong> (<strong><em>Q</em></strong> in <strong><em>Console</em></strong>):</p>
+<div id="fig-SourceInDebug" class="quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-SourceInDebug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">1</span>]<span class="sc">&gt;</span> <span class="fu">source</span>(<span class="st">"c:/Users/Charlie/Desktop/test/a.R"</span>, <span class="at">echo =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">2</span>]<span class="sc">&gt;</span> <span class="fu">source</span>(<span class="st">"c:/Users/Charlie/Desktop/test/a.R"</span>, <span class="at">echo =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">3</span>]<span class="sc">&gt;</span> <span class="fu">source</span>(<span class="st">"c:/Users/Charlie/Desktop/test/a.R"</span>, <span class="at">echo =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Browse[<span class="dv">4</span>]<span class="sc">&gt;</span> Q</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="sc">&gt;</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-SourceInDebug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19: Had to Disconnect (Q) because Source added multiple debug mode
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="extension-modifying-breakpoints-in-debug-mode" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="extension-modifying-breakpoints-in-debug-mode"><span class="header-section-number">12</span> Extension: Modifying breakpoints in debug mode</h2>
+<p>Breakpoints can be added and removed at any time, even when you are already in debug mode. However, <span class="hl">breakpoints modified in debug mode will not work until the next time the script is Sourced</span><em>.</em> You will see an outlined gray dot indicating the breakpoint is not active.</p>
+<p>&nbsp;</p>
+<p>If you remove a breakpoint in debug mode, the red dot will disappear but the breakpoint remains in effect until you exit debug mode.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-page-right" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../lessons/2-13_Lists.html" class="pagination-link" aria-label="2-13: Lists">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2-13: Lists</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lessons/2-15_Debug_External_Scripts.html" class="pagination-link" aria-label="2-15: Debugging External Scripts">
+        <span class="nav-page-text">2-15: Debugging External Scripts</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

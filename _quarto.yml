@@ -1,10 +1,7 @@
-# bare ``` on render will make a call to python and create a ipynb file (this might have been fixed...)
-# this tells Quarto that there is no executeable code 
-# would need to be removed if there is -- or changed at the file level
 engine: markdown
 
 profile:
-  default: local   # github or local
+  default: github   # github or local
 
 first_lesson: ""
 
@@ -16,12 +13,12 @@ website:
     header: I, Charlie, will be working in Vietnam from Oct 22 to Dec 10 -- so expect emails at weird times!         
     contents:
       - section: "<b style='color:darkred;'>Fundamentals of Programming class</b>"
-        contents: 
-            - lessons-new/0-01-IntroductionAndSyllabus.qmd  
-            - section: "Part 1: Basic Programming"
-              contents: lessons-new/*1-[01]*.qmd  # need * at beginning or quarto will add a menu level 
-            - section: "Part 2: Data Programming"
-              contents: lessons-new/*2-[01]*.qmd  # need * at beginning or quarto will add a menu level
+        contents:           
+            - auto: "lessons/*0-*.qmd"   # Intro and Syllabus
+            - section: "<b>Part 1: Basic Programming</b>"
+              contents: lessons/*1-[01]*.qmd  # need * at beginning or quarto will add a menu level 
+            - section: "<b>Part 2: Data Programming</b>"
+              contents: lessons/*2-[01]*.qmd  # need * at beginning or quarto will add a menu level
 
 language:
   search-box-placeholder: Search All Lessons
@@ -30,15 +27,9 @@ project:
   render:
   - index.qmd
   - lessons/[0-9]*.qmd  # only render files whose names start with a number
-  - lessons-new/*.qmd
   type: website
   output-dir: docs
   execute-dir: project  # set working directory to project folder
-  # pre-render:
-  # - powershell -ExecutionPolicy Bypass -Command "New-Item -ItemType Directory -Force assets\quarto | Out-Null; Copy-Item ..\..\projects\assets\quarto\qfc_styles.js assets\quarto\qfc_styles.js -Force" 
-
-# resources:
-#    - assets/quarto/qfc_styles.js
 
 format:
   html:
