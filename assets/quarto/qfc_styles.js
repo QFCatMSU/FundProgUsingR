@@ -37,6 +37,15 @@ let origWidth = null;
 
 let encapObject = null;       // main document element
 
+// Prevent the long-click menu from appearing if scrolling using mouseclick/drag
+window.addEventListener("scroll", function()
+{
+	if(clickMode == "click")
+	{
+		clearTimeout(longClickTimer);
+	}
+}, true);
+
 // Initialize custom Quarto page behavior after the window finishes loading.
 window.addEventListener("load", function()
 {		
@@ -925,9 +934,6 @@ if (document.readyState === "loading") {
 } else {
   initializeResizeAnchoring();
 }
-
-
-
 
 async function loadClassMessage()
 {
